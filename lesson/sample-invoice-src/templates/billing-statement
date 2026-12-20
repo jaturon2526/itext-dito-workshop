@@ -1,0 +1,141 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="statement-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 11px;
+      color: #1f2937;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .doc-badge {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .summary-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .summary-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      background-color: #f8fafc;
+      vertical-align: top;
+    }
+    .summary-label {
+      font-size: 9px;
+      color: #64748b;
+    }
+    .summary-num {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .summary-highlight {
+      font-size: 15px;
+      font-weight: bold;
+      color: #b91c1c;
+    }
+    .tx-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .tx-table thead {
+      display: table-header-group;
+    }
+    .tx-table tr {
+      page-break-inside: avoid;
+    }
+    .tx-table th, .tx-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+    }
+    .tx-table thead th, .tx-table thead td {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: center;
+    }
+    .tx-total-row td {
+      background-color: #eff6ff;
+      font-weight: bold;
+    }
+    .right {
+      text-align: right;
+    }
+    .center {
+      text-align: center;
+    }
+    .muted {
+      font-size: 9px;
+      color: #64748b;
+    }
+    /* Payment Slip Section — prevent splitting across pages */
+    .payment-slip-wrapper {
+      page-break-inside: avoid;
+      margin-top: 16px;
+    }
+    .cut-line {
+      border-top: 2px dashed #475569;
+      padding-top: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 9px;
+      color: #475569;
+    }
+    .payin-box {
+      width: 100%;
+      border: 2px solid #1e3a8a;
+      border-collapse: collapse;
+    }
+    .payin-box td {
+      border: 1px solid #94a3b8;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+    .payin-header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .payin-amount-box {
+      background-color: #fef2f2;
+      font-weight: bold;
+      font-size: 13px;
+      color: #b91c1c;
+    }
+    .checkbox-inline {
+      display: inline-block;
+      margin-right: 12px;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 38pt; margin-right: 30pt; margin-bottom: 36pt; margin-left: 30pt; size: A4; @bottom-right { content: "หน้า " counter(page) " / " counter(pages); font-family: "Sarabun"; font-size: 9px; color: #64748b; } }</style><meta data-dito-reusable-conditional-style-storage="" data-dito-calculated-style="[{&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(15,23,42,1)'&quot;}],&quot;applyOn&quot;:0},{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(22,163,74,1)'&quot;}],&quot;applyOn&quot;:1}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;($this < 0) ? 1 : 0&quot;,&quot;onError&quot;:false},&quot;meta&quot;:{&quot;styleName&quot;:&quot;credit-amount-color&quot;,&quot;conditionTreeMeta&quot;:[null,[{&quot;id&quot;:0,&quot;type&quot;:&quot;number&quot;}]]},&quot;id&quot;:&quot;a7777777-7777-4777-8777-777777777777&quot;,&quot;type&quot;:&quot;reusableConditionalStyle&quot;}]"></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:11px"><header data-dito-element="page-header" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="right muted"><div>ใบแจ้งยอดบัญชี (Account Statement) — เลขที่บัญชี: <span data-dito-bind="account.accountNo"></span> | รอบบัญชี: <span data-dito-bind="statement.cycle"></span></div></div></header><table data-dito-element="table" style="width:100%"><colgroup><col style="width:12%"><col style="width:50%"><col style="width:38%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="vertical-align:top"><img src="resources/images/company-logo.png" data-dito-element="image" style="width:54px;height:54px"></td><td data-dito-element="table-cell" style="vertical-align:top"><div data-dito-element="rich-text" class="brand-title"><div><span data-dito-bind="issuer.name"></span></div></div><div data-dito-element="rich-text" class="muted"><div><span data-dito-bind="issuer.address"></span></div><div>เลขประจำตัวผู้เสียภาษี: <span data-dito-bind="issuer.taxId"></span> | Biller ID: <span data-dito-bind="issuer.billerId"></span></div></div></td><td data-dito-element="table-cell" class="right" style="vertical-align:top"><div data-dito-element="rich-text" class="doc-badge"><div>ใบแจ้งยอดรายการและใบแจ้งหนี้</div></div><div data-dito-element="rich-text" class="muted"><div>STATEMENT OF ACCOUNT</div></div><div data-dito-element="rich-text" style="margin-top:3px"><div>เลขที่ใบแจ้งยอด: <strong><span data-dito-bind="statement.statementNo"></span></strong></div><div>วันสรุปยอด: <span data-dito-bind="statement.statementDate"></span></div></div></td></tr></tbody></table><table data-dito-element="table" style="width:100%;margin-top:6px;border:1px solid #cbd5e1;border-collapse:collapse"><colgroup><col style="width:58%"><col style="width:42%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="padding:6px 8px;vertical-align:top"><div data-dito-element="rich-text"><div><strong>ชื่อลูกค้า:</strong><span data-dito-bind="customer.name"></span></div><div><strong>ที่อยู่:</strong><span data-dito-bind="customer.address"></span></div></div></td><td data-dito-element="table-cell" style="padding:6px 8px;border-left:1px solid #cbd5e1;vertical-align:top;background-color:#f8fafc"><div data-dito-element="rich-text"><div><strong>เลขที่บัญชี (Ref 1):</strong><span data-dito-bind="account.accountNo"></span></div><div><strong>ประเภทบัตร/บัญชี:</strong><span data-dito-bind="account.accountType"></span></div><div><strong>วงเงินอนุมัติ:</strong><span data-dito-bind="account.creditLimit"></span> บาท</div></div></td></tr></tbody></table><table data-dito-element="table" class="summary-grid"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="summary-label"><div>ยอดยกมา (Previous)</div></div><div data-dito-element="rich-text" class="summary-num"><div><span data-dito-bind="summary.previousBalance"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="summary-label"><div>ยอดชำระแล้ว (Paid)</div></div><div data-dito-element="rich-text" class="summary-num" style="color:#16a34a"><div><span data-dito-bind="summary.paymentsReceived"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="summary-label"><div>รายการรอบนี้ (<span data-dito-calc="size({{transactions[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> รายการ)</div></div><div data-dito-element="rich-text" class="summary-num"><div><span data-dito-calc="sum({{transactions[*].amount}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="summary-label"><div>ยอดที่ต้องชำระทั้งหมด</div></div><div data-dito-element="rich-text" class="summary-highlight"><div><span data-dito-bind="summary.totalDue"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="summary-label"><div>วันครบกำหนดชำระ</div></div><div data-dito-element="rich-text" class="summary-num" style="color:#1d4ed8"><div><span data-dito-bind="statement.dueDate"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" style="font-weight:bold;color:#1e3a8a"><div>รายละเอียดรายการเคลื่อนไหว (Transaction Details — รอบบัญชี <span data-dito-bind="statement.cycle"></span>)</div></div><table data-dito-element="table" class="tx-table"><colgroup><col style="width:7%"><col style="width:13%"><col style="width:14%"><col style="width:38%"><col style="width:13%"><col style="width:15%"></colgroup><thead data-dito-element="table-head"><tr data-dito-element="table-row"><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>ลำดับ</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>วันที่ทำรายการ</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>รหัสอ้างอิง</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>รายละเอียดร้านค้า / รายการ</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>หมวดหมู่</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>จำนวนเงิน (บาท)</div></div></th></tr></thead><tbody data-dito-element="table-body"><tr data-dito-element="table-row" data-dito-bind="transactions[*]"><td data-dito-element="table-cell" class="center"><div data-dito-element="rich-text"><div><span data-dito-bind="no"></span></div></div></td><td data-dito-element="table-cell" class="center"><div data-dito-element="rich-text"><div><span data-dito-bind="txDate"></span></div></div></td><td data-dito-element="table-cell" class="center"><div data-dito-element="rich-text"><div><span data-dito-bind="refCode"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="description"></span></div></div></td><td data-dito-element="table-cell" class="center"><div data-dito-element="rich-text"><div><span data-dito-bind="category"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text" style="font-weight:bold"><div><span data-dito-bind="amount" data-dito-calculated-style="[{&quot;id&quot;:&quot;a7777777-7777-4777-8777-777777777777&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span></div></div></td></tr><tr data-dito-element="table-row" class="tx-total-row"><td data-dito-element="table-cell" colspan="5" class="right"><div data-dito-element="rich-text"><div>รวมยอดรายการเคลื่อนไหวรอบนี้ทั้งหมด (<span data-dito-calc="size({{transactions[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> รายการ)</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{transactions[*].amount}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" style="margin-top:12px;border:1px solid #cbd5e1;background-color:#f8fafc;padding:6px 8px;font-size:10px"><div><strong>ช่องทางการชำระเงินและข้อกำหนด:</strong></div><div>1. ชำระผ่าน Mobile Banking ทุกธนาคารโดยสแกน QR Code ด้านล่าง (ฟรีค่าธรรมเนียม ยอดตัดบัญชีทันที)</div><div>2. ชำระที่เคาน์เตอร์ธนาคารพาณิชย์ หรือจุดรับชำระที่มีเครื่องหมาย Bill Payment โดยแสดงใบแจ้งการชำระเงินด้านล่าง</div><div>3. กรุณาชำระภายในวันครบกำหนด (<span data-dito-bind="statement.dueDate"></span>) เพื่อหลีกเลี่ยงดอกเบี้ยและค่าธรรมเนียมติดตามทวงถาม</div></div><div data-dito-element="subform" data-dito-name="payment-slip-section" class="payment-slip-wrapper" style="margin-top:28px"><div data-dito-element="rich-text" class="cut-line"><div>- - - - - - - - - - กรุณาตัดตามรอยปรุเพื่อนำไปชำระเงินที่ธนาคารหรือจุดรับชำระ (PAYMENT SLIP) - - - - - - - - - -</div></div><table data-dito-element="table" class="payin-box"><colgroup><col style="width:68%"><col style="width:32%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" colspan="2" class="payin-header"><div data-dito-element="rich-text"><div>ใบแจ้งการชำระเงิน (Bill Payment Pay-in Slip) — <span data-dito-bind="issuer.name"></span> (Comp Code / Biller ID: <span data-dito-bind="issuer.billerId"></span>)</div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><strong>ชื่อลูกค้า:</strong><span data-dito-bind="customer.name"></span></div><div><strong>Ref. 1 (เลขที่บัญชี):</strong><span data-dito-bind="account.accountNo"></span> | <strong>Ref. 2 (เลขที่ใบแจ้งยอด):</strong><span data-dito-bind="statement.statementNo"></span></div><div><strong>วันครบกำหนดชำระ:</strong><span data-dito-bind="statement.dueDate"></span> | <strong>ยอดชำระขั้นต่ำ (10%):</strong><span data-dito-bind="summary.minimumDue"></span> บาท</div></div><div data-dito-element="subform" style="margin-top:6px"><div data-dito-element="checkbox" data-dito-bind="paySlip.optionFull" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> ชำระเต็มจำนวน</label></div><div data-dito-element="checkbox" data-dito-bind="paySlip.optionMin" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> ชำระขั้นต่ำ</label></div><div data-dito-element="checkbox" data-dito-bind="paySlip.optionOther" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> อื่นๆ .................. บาท</label></div></div></td><td data-dito-element="table-cell" class="payin-amount-box right" style="vertical-align:middle"><div data-dito-element="rich-text" style="font-size:9px;color:#64748b"><div>ยอดที่ต้องชำระทั้งหมด (Total Due)</div></div><div data-dito-element="rich-text" style="font-size:17px"><div><span data-dito-bind="summary.totalDue"></span> บาท</div></div><div data-dito-element="rich-text" style="font-size:9px;color:#1e3a8a;margin-top:2px"><div>(<span data-dito-calc="moneyToText({{summary.totalDue}}, 'th-th')" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span>)</div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="vertical-align:middle"><div data-dito-element="rich-text" class="muted"><div>สำหรับเจ้าหน้าที่เคาน์เตอร์ธนาคาร / จุดรับชำระ (Counter Barcode):</div></div><div data-dito-element="barcode" data-dito-bind="paySlip.barcodeValue" style="margin-top:4px"><object data-dito-element="barcode-view" data-dito-barcode-type="Code128" style="width:240pt;height:34pt"></object></div><div data-dito-element="rich-text" class="muted"><div><span data-dito-bind="paySlip.barcodeValue"></span></div></div></td><td data-dito-element="table-cell" class="center" style="vertical-align:middle"><div data-dito-element="barcode" data-dito-bind="paySlip.promptPayQr"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:60pt;height:60pt"></object></div><div data-dito-element="rich-text" class="muted"><div>สแกน QR ชำระผ่าน Mobile Banking</div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="muted"><div>ลงชื่อผู้นำฝาก .................................................. โทร. ..............................</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="muted"><div>สำหรับเจ้าหน้าที่รับเงิน ....................................</div></div></td></tr></tbody></table></div><footer data-dito-element="page-footer" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="muted"><div>สอบถามเพิ่มเติม Call Center <span data-dito-bind="issuer.phone"></span> | เอกสารตัวอย่างสำหรับบทเรียน iText DITO</div></div></footer></body></html>

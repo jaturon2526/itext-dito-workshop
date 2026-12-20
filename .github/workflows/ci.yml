@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:latest \
+            detect --source=/repo --redact -v
+
+  validate-workshop:
+    name: Lint Scripts, Compose & .dito Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint Shell Scripts (ShellCheck)
+        run: shellcheck lesson/api/test-api.sh
+
+      - name: Validate Docker Compose
+        run: docker compose -f docker-compose.yml config --quiet
+
+      - name: Lint .dito Package & Templates
+        run: |
+          python3 lesson/scripts/dito-tool.py inspect lesson/dist/lesson-demo.dito | tee /tmp/inspect.out
+          grep -q "Lint Check: OK" /tmp/inspect.out
+
+      - name: Verify PromptPay EMVCo CRC-16 Generator & Sample Payloads
+        run: |
+          T29=$(python3 lesson/scripts/promptpay-qr.py transfer --target 0812345678 --amount 590.00)
+          python3 lesson/scripts/promptpay-qr.py verify "$T29"
+          T30=$(python3 lesson/scripts/promptpay-qr.py bill --biller-id 010756600012301 --ref1 4580128891 --ref2 STMT202612 --amount 34000.00)
+          python3 lesson/scripts/promptpay-qr.py verify "$T30"
+
+      - name: Validate All Sample JSON Files
+        run: |
+          python3 -c '
+          import json, pathlib
+          for f in sorted(pathlib.Path("lesson/sample-invoice-src").rglob("*.json")):
+              json.loads(f.read_text(encoding="utf-8"))
+              print("JSON OK:", f)
+          '

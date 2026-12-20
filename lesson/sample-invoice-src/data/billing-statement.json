@@ -1,0 +1,303 @@
+{
+  "issuer": {
+    "name": "บริษัท ดีโต้ ไฟแนนซ์ จำกัด (มหาชน)",
+    "address": "123 อาคารดีโต้ ทาวเวอร์ ถนนสีลม แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500",
+    "taxId": "0107566000123",
+    "billerId": "010756600012301",
+    "phone": "02-123-9999"
+  },
+  "statement": {
+    "statementNo": "STMT-202612-004891",
+    "cycle": "20 พ.ย. 2569 - 19 ธ.ค. 2569",
+    "statementDate": "19 ธันวาคม 2569",
+    "dueDate": "5 มกราคม 2570"
+  },
+  "customer": {
+    "name": "คุณสมชาย ใจดี",
+    "address": "99/9 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10400"
+  },
+  "account": {
+    "accountNo": "4580-12XX-XXXX-8891",
+    "accountType": "DITO Platinum Credit Card",
+    "creditLimit": 150000.0
+  },
+  "summary": {
+    "previousBalance": 12500.0,
+    "paymentsReceived": -12500.0,
+    "totalDue": 34000.0,
+    "minimumDue": 3400.0
+  },
+  "paySlip": {
+    "optionFull": true,
+    "optionMin": false,
+    "optionOther": false,
+    "barcodeValue": "0107566000123014580889103400000",
+    "promptPayQr": "00020101021230670016A0000006770101120115010756600012301021045801288910310STMT2026125303764540834000.005802TH630489C2"
+  },
+  "transactions": [
+    {
+      "no": 1,
+      "txDate": "20/11/2569",
+      "refCode": "TX26112001",
+      "description": "TOP SUPERMARKET — สาขารัชดาภิเษก",
+      "category": "ซูเปอร์มาร์เก็ต",
+      "amount": 1850.0
+    },
+    {
+      "no": 2,
+      "txDate": "21/11/2569",
+      "refCode": "TX26112102",
+      "description": "PTT STATION — น้ำมันเชื้อเพลิง",
+      "category": "เดินทาง",
+      "amount": 1200.0
+    },
+    {
+      "no": 3,
+      "txDate": "22/11/2569",
+      "refCode": "TX26112203",
+      "description": "DITO COFFEE & BAKERY — สาขาสยามสแควร์",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 320.0
+    },
+    {
+      "no": 4,
+      "txDate": "23/11/2569",
+      "refCode": "TX26112304",
+      "description": "CLOUD INFRASTRUCTURE MONTHLY SUBSCRIPTION",
+      "category": "ซอฟต์แวร์",
+      "amount": 2450.0
+    },
+    {
+      "no": 5,
+      "txDate": "24/11/2569",
+      "refCode": "TX26112405",
+      "description": "BTS SKYTRAIN — เติมเงินบัตรโดยสาร",
+      "category": "เดินทาง",
+      "amount": 500.0
+    },
+    {
+      "no": 6,
+      "txDate": "25/11/2569",
+      "refCode": "TX26112506",
+      "description": "CENTRAL DEPARTMENT STORE — แผนกเครื่องแต่งกาย",
+      "category": "ช้อปปิ้ง",
+      "amount": 3490.0
+    },
+    {
+      "no": 7,
+      "txDate": "26/11/2569",
+      "refCode": "TX26112607",
+      "description": "SHABU PREMIUM BUFFET — พระราม 9",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 1190.0
+    },
+    {
+      "no": 8,
+      "txDate": "27/11/2569",
+      "refCode": "TX26112708",
+      "description": "CASHBACK PROMOTION CREDIT (ส่วนลดคืนเงิน)",
+      "category": "เครดิตเงินคืน",
+      "amount": -250.0
+    },
+    {
+      "no": 9,
+      "txDate": "28/11/2569",
+      "refCode": "TX26112809",
+      "description": "SE-ED BOOK CENTER — หนังสือเทคโนโลยี",
+      "category": "การศึกษา",
+      "amount": 680.0
+    },
+    {
+      "no": 10,
+      "txDate": "29/11/2569",
+      "refCode": "TX26112910",
+      "description": "DITO CINEPLEX — ตั๋วภาพยนตร์ IMAX 2 ที่นั่ง",
+      "category": "บันเทิง",
+      "amount": 760.0
+    },
+    {
+      "no": 11,
+      "txDate": "30/11/2569",
+      "refCode": "TX26113011",
+      "description": "TRUE FIBRE INTERNET — ค่าบริการอินเทอร์เน็ตรายเดือน",
+      "category": "สาธารณูปโภค",
+      "amount": 640.0
+    },
+    {
+      "no": 12,
+      "txDate": "01/12/2569",
+      "refCode": "TX26120112",
+      "description": "AIS POSTPAID — ค่าบริการโทรศัพท์รายเดือน",
+      "category": "สาธารณูปโภค",
+      "amount": 899.0
+    },
+    {
+      "no": 13,
+      "txDate": "02/12/2569",
+      "refCode": "TX26120213",
+      "description": "MEA ELECTRICITY — ค่าไฟฟ้าประจำเดือน พ.ย.",
+      "category": "สาธารณูปโภค",
+      "amount": 2180.0
+    },
+    {
+      "no": 14,
+      "txDate": "03/12/2569",
+      "refCode": "TX26120314",
+      "description": "HOMEPRO — อุปกรณ์ตกแต่งบ้าน",
+      "category": "ของใช้ในบ้าน",
+      "amount": 1750.0
+    },
+    {
+      "no": 15,
+      "txDate": "05/12/2569",
+      "refCode": "TX26120515",
+      "description": "GRAB FOOD — สั่งอาหารออนไลน์",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 420.0
+    },
+    {
+      "no": 16,
+      "txDate": "06/12/2569",
+      "refCode": "TX26120616",
+      "description": "BANGCHAK STATION — น้ำมันเชื้อเพลิง",
+      "category": "เดินทาง",
+      "amount": 1150.0
+    },
+    {
+      "no": 17,
+      "txDate": "07/12/2569",
+      "refCode": "TX26120717",
+      "description": "VILLA MARKET — สินค้าอุปโภคบริโภค",
+      "category": "ซูเปอร์มาร์เก็ต",
+      "amount": 1640.0
+    },
+    {
+      "no": 18,
+      "txDate": "08/12/2569",
+      "refCode": "TX26120818",
+      "description": "ONLINE TRAINING COURSE — DOCKER & SECURITY",
+      "category": "การศึกษา",
+      "amount": 1990.0
+    },
+    {
+      "no": 19,
+      "txDate": "10/12/2569",
+      "refCode": "TX26121019",
+      "description": "BOOTS PHARMACY — เวชภัณฑ์และสุขภาพ",
+      "category": "สุขภาพ",
+      "amount": 540.0
+    },
+    {
+      "no": 20,
+      "txDate": "11/12/2569",
+      "refCode": "TX26121120",
+      "description": "UNIQLO THAILAND — เครื่องแต่งกาย",
+      "category": "ช้อปปิ้ง",
+      "amount": 1590.0
+    },
+    {
+      "no": 21,
+      "txDate": "13/12/2569",
+      "refCode": "TX26121321",
+      "description": "JAPANESE RAMEN HOUSE — สาขาอโศก",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 580.0
+    },
+    {
+      "no": 22,
+      "txDate": "14/12/2569",
+      "refCode": "TX26121422",
+      "description": "CASHBACK DINING REWARD (ส่วนลดร้านอาหาร)",
+      "category": "เครดิตเงินคืน",
+      "amount": -150.0
+    },
+    {
+      "no": 23,
+      "txDate": "15/12/2569",
+      "refCode": "TX26121523",
+      "description": "APPLE SERVICES — พื้นที่เก็บข้อมูล iCloud+",
+      "category": "ซอฟต์แวร์",
+      "amount": 99.0
+    },
+    {
+      "no": 24,
+      "txDate": "16/12/2569",
+      "refCode": "TX26121624",
+      "description": "BIG C SUPERCENTER — ของใช้ในครัวเรือน",
+      "category": "ซูเปอร์มาร์เก็ต",
+      "amount": 1242.0
+    },
+    {
+      "no": 25,
+      "txDate": "17/12/2569",
+      "refCode": "TX26121725",
+      "description": "FITNESS FIRST — ค่าสมาชิกฟิตเนสรายเดือน",
+      "category": "สุขภาพ",
+      "amount": 1880.0
+    },
+    {
+      "no": 26,
+      "txDate": "17/12/2569",
+      "refCode": "TX26121726",
+      "description": "STARBUCKS COFFEE — สาขาอโศก ทาวเวอร์",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 245.0
+    },
+    {
+      "no": 27,
+      "txDate": "18/12/2569",
+      "refCode": "TX26121827",
+      "description": "DECATHLON THAILAND — อุปกรณ์กีฬา",
+      "category": "กีฬา",
+      "amount": 1390.0
+    },
+    {
+      "no": 28,
+      "txDate": "18/12/2569",
+      "refCode": "TX26121828",
+      "description": "KERRY EXPRESS — ค่าจัดส่งพัสดุ",
+      "category": "ขนส่ง",
+      "amount": 165.0
+    },
+    {
+      "no": 29,
+      "txDate": "18/12/2569",
+      "refCode": "TX26121829",
+      "description": "WATSONS — สินค้าดูแลผิวและของใช้ส่วนตัว",
+      "category": "สุขภาพ",
+      "amount": 620.0
+    },
+    {
+      "no": 30,
+      "txDate": "19/12/2569",
+      "refCode": "TX26121930",
+      "description": "KINOKUNIYA BOOKSTORE — หนังสือออกแบบระบบ",
+      "category": "การศึกษา",
+      "amount": 1180.0
+    },
+    {
+      "no": 31,
+      "txDate": "19/12/2569",
+      "refCode": "TX26121931",
+      "description": "SUSHI EXPRESS — สาขาเซ็นทรัลเวิลด์",
+      "category": "อาหาร/เครื่องดื่ม",
+      "amount": 740.0
+    },
+    {
+      "no": 32,
+      "txDate": "19/12/2569",
+      "refCode": "TX26121932",
+      "description": "CASHBACK YEAR-END BONUS (คะแนนคืนเงินปลายปี)",
+      "category": "เครดิตเงินคืน",
+      "amount": -300.0
+    },
+    {
+      "no": 33,
+      "txDate": "19/12/2569",
+      "refCode": "TX26121933",
+      "description": "GOURMET MARKET — อาหารสดและผลไม้",
+      "category": "ซูเปอร์มาร์เก็ต",
+      "amount": 1320.0
+    }
+  ]
+}

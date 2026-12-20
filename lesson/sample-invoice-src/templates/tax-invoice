@@ -1,0 +1,81 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="invoice-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 13px;
+      color: #1f2937;
+    }
+    .doc-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+    .doc-subtitle {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .section-box {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    .items-table th,
+    .items-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+    }
+    .items-header {
+      background-color: #eff6ff;
+      font-weight: bold;
+      text-align: center;
+    }
+    .text-right {
+      text-align: right;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .muted {
+      color: #6b7280;
+      font-size: 11px;
+    }
+    .discount-banner {
+      background-color: #fefce8;
+      border: 1px solid #facc15;
+      padding: 6px 10px;
+      margin-top: 8px;
+    }
+    .checkbox-inline {
+      display: inline-block;
+      margin-right: 16px;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 42pt; margin-right: 36pt; margin-bottom: 42pt; margin-left: 36pt; size: A4; }</style><meta data-dito-reusable-conditional-style-storage="" data-dito-calculated-style="[{&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(220,38,38,1)'&quot;}],&quot;applyOn&quot;:0},{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(22,163,74,1)'&quot;}],&quot;applyOn&quot;:1}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;($this == \&quot;PAID\&quot;) ? 1 : 0&quot;,&quot;onError&quot;:false},&quot;meta&quot;:{&quot;styleName&quot;:&quot;payment-status-color&quot;,&quot;conditionTreeMeta&quot;:[null,[{&quot;id&quot;:0,&quot;type&quot;:&quot;text&quot;}]]},&quot;id&quot;:&quot;a1b2c3d4-1111-4222-8333-444455556666&quot;,&quot;type&quot;:&quot;reusableConditionalStyle&quot;}]"></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:13px"><header data-dito-element="page-header" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="text-right muted"><div>เอกสารประกอบการเรียน iText DITO — เลขที่ <span data-dito-calc="concat({{invoice.prefix}}, &quot;-&quot;, {{invoice.number}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;concat&quot;}"></span></div></div></header><table data-dito-element="table" style="width:100%"><colgroup><col style="width:18%"><col style="width:47%"><col style="width:35%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="vertical-align:top"><img src="resources/images/company-logo.png" data-dito-element="image" style="width:68px;height:68px"></td><td data-dito-element="table-cell" style="vertical-align:top;padding-right:8px"><div data-dito-element="rich-text" style="font-weight:bold;font-size:15px"><div><span data-dito-bind="company.name"></span></div></div><div data-dito-element="rich-text" style="font-size:12px"><div><span data-dito-bind="company.address"></span></div><div>เลขประจำตัวผู้เสียภาษี: <span data-dito-bind="company.taxId"></span> | โทร: <span data-dito-bind="company.phone"></span></div></div></td><td data-dito-element="table-cell" style="vertical-align:top;text-align:right"><div data-dito-element="rich-text" class="doc-title"><div>ใบกำกับภาษี / ใบเสร็จรับเงิน</div></div><div data-dito-element="rich-text" class="doc-subtitle"><div>TAX INVOICE / RECEIPT</div></div><div data-dito-element="rich-text" style="margin-top:4px"><div>เลขที่: <strong><span data-dito-calc="concat({{invoice.prefix}}, &quot;-&quot;, {{invoice.number}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;concat&quot;}"></span></strong></div><div>วันที่: <span data-dito-bind="invoice.date"></span></div><div>ครบกำหนด: <span data-dito-bind="invoice.dueDate"></span></div><div>สถานะ: <strong><span data-dito-bind="invoice.status" data-dito-calculated-style="[{&quot;id&quot;:&quot;a1b2c3d4-1111-4222-8333-444455556666&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span></strong></div></div></td></tr></tbody></table><div data-dito-element="subform" data-dito-name="customer-section" class="section-box"><div data-dito-element="rich-text"><div><strong>ลูกค้า:</strong><span data-dito-bind="customer.name"></span> (<span data-dito-bind="customer.company"></span>)</div><div><strong>ที่อยู่:</strong><span data-dito-bind="customer.address"></span></div><div><strong>เลขประจำตัวผู้เสียภาษี:</strong><span data-dito-bind="customer.taxId"></span></div></div></div><table data-dito-element="table" class="items-table"><colgroup><col style="width:8%"><col style="width:48%"><col style="width:10%"><col style="width:17%"><col style="width:17%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row" class="items-header"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ลำดับ</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>รายการ</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>จำนวน</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ราคาต่อหน่วย</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>จำนวนเงิน (บาท)</div></div></td></tr><tr data-dito-element="table-row" data-dito-bind="items[*]"><td data-dito-element="table-cell" class="text-center"><div data-dito-element="rich-text"><div><span data-dito-bind="no"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="description"></span></div></div></td><td data-dito-element="table-cell" class="text-center"><div data-dito-element="rich-text"><div><span data-dito-bind="qty"></span></div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-bind="unitPrice"></span></div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-bind="amount"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" class="discount-banner" data-dito-calculated-style="[{&quot;type&quot;:&quot;conditionalVisibility&quot;,&quot;meta&quot;:{&quot;conditionId&quot;:&quot;b2c3d4e5-2222-4333-8444-555566667777&quot;,&quot;conditionTreeMeta&quot;:[{&quot;id&quot;:0,&quot;type&quot;:&quot;number&quot;}]},&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;display&quot;,&quot;calculation&quot;:&quot;'none'&quot;}],&quot;applyOn&quot;:false}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;{{summary.discount}} > 0&quot;,&quot;onError&quot;:false}}]"><div><strong>หมายเหตุส่วนลด:</strong><span data-dito-bind="summary.discountNote"></span> (หักส่วนลด <span data-dito-bind="summary.discount"></span> บาท)</div></div><table data-dito-element="table" style="width:100%;margin-top:10px"><colgroup><col style="width:58%"><col style="width:24%"><col style="width:18%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" rowspan="4" style="vertical-align:top;padding-right:10px"><div data-dito-element="rich-text"><div>จำนวนรายการทั้งหมด: <strong><span data-dito-calc="size({{items[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span></strong> รายการ</div><div style="margin-top:6px"><strong>จำนวนเงินตัวอักษร:</strong></div><div style="color:#1d4ed8;font-weight:bold">(<span data-dito-calc="moneyToText({{summary.grandTotal}}, 'th-th')" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span>)</div></div><div data-dito-element="subform" style="margin-top:10px"><div data-dito-element="rich-text"><div><strong>ช่องทางการชำระเงิน:</strong></div></div><div data-dito-element="checkbox" data-dito-bind="payment.isCash" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> เงินสด</label></div><div data-dito-element="checkbox" data-dito-bind="payment.isTransfer" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> โอนเงิน</label></div><div data-dito-element="checkbox" data-dito-bind="payment.isCreditCard" class="checkbox-inline"><input type="checkbox"><label data-dito-element="rich-text"> บัตรเครดิต</label></div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div>รวมเป็นเงิน</div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{items[*].amount}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div>ส่วนลด</div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-bind="summary.discount"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div>ภาษีมูลค่าเพิ่ม (<span data-dito-bind="summary.vatRate"></span>%)</div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-bind="summary.vatAmount"></span></div></div></td></tr><tr data-dito-element="table-row" style="background-color:#eff6ff;font-weight:bold"><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div>จำนวนเงินสุทธิ (บาท)</div></div></td><td data-dito-element="table-cell" class="text-right"><div data-dito-element="rich-text"><div><span data-dito-bind="summary.grandTotal"></span></div></div></td></tr></tbody></table><table data-dito-element="table" style="width:100%;margin-top:16px;border-top:1px solid #cbd5e1;padding-top:10px"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="text-center" style="vertical-align:middle"><div data-dito-element="barcode" data-dito-bind="payment.qrPayload"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:72pt;height:72pt"></object></div><div data-dito-element="rich-text" class="muted"><div>สแกนเพื่อตรวจสอบเอกสาร</div></div></td><td data-dito-element="table-cell" class="text-right" style="vertical-align:middle"><div data-dito-element="barcode" data-dito-bind="invoice.barcodeRef"><object data-dito-element="barcode-view" data-dito-barcode-type="Code128" style="width:150pt;height:36pt"></object></div><div data-dito-element="rich-text" class="muted"><div>Ref: <span data-dito-bind="invoice.barcodeRef"></span></div></div></td></tr></tbody></table><footer data-dito-element="page-footer" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="text-center muted"><div>สร้างอัตโนมัติด้วย iText DITO SDK Docker — ตัวอย่างสำหรับ Workshop</div></div></footer></body></html>

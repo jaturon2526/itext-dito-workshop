@@ -1,0 +1,589 @@
+### iText DITO SDK 2.4.2 REST API — Workshop Request Collection
+### ใช้เปิดใน VS Code (extension: REST Client) หรือ IntelliJ HTTP Client
+
+@sdkBase = http://127.0.0.1:8070/api
+@sdkAdmin = http://127.0.0.1:8071
+@editorAdmin = http://127.0.0.1:9081
+@apiVersion = 2.4.2
+
+### 1. Healthcheck — Editor & SDK
+GET {{editorAdmin}}/healthcheck
+
+###
+GET {{sdkAdmin}}/healthcheck
+
+### 2. SDK Status & License Info
+GET {{sdkBase}}/status
+X-DITO-API-Version: {{apiVersion}}
+
+###
+GET {{sdkBase}}/license
+X-DITO-API-Version: {{apiVersion}}
+
+### 3. Produce PDF — ใบกำกับภาษี (สถานะ PAID + มีส่วนลด)
+### ต้องมีไฟล์ lesson-demo.dito อยู่ใน itext-dito-sdk-mac-arm-2.4.2/work/
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "tax-invoice",
+  "data": {
+    "company": {
+      "name": "บริษัท ดีโต้ เลิร์นนิ่ง จำกัด (สำนักงานใหญ่)",
+      "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110",
+      "taxId": "0105566000001",
+      "phone": "02-123-4567"
+    },
+    "invoice": {
+      "prefix": "INV",
+      "number": "2026-0001",
+      "date": "19 ธันวาคม 2569",
+      "dueDate": "31 ธันวาคม 2569",
+      "status": "PAID",
+      "barcodeRef": "INV20260001"
+    },
+    "customer": {
+      "name": "คุณสมชาย ใจดี",
+      "company": "บริษัท เอบีซี ซอฟต์แวร์ จำกัด",
+      "address": "99/9 ถนนรัชดาภิเษก เขตดินแดง กรุงเทพมหานคร 10400",
+      "taxId": "0105566009999"
+    },
+    "items": [
+      { "no": 1, "description": "คอร์สอบรม iText DITO Template Design & Docker Workshop", "qty": 2, "unitPrice": 4500.00, "amount": 9000.00 },
+      { "no": 2, "description": "เอกสารประกอบการเรียนและตัวอย่าง Template (.dito Package)", "qty": 2, "unitPrice": 500.00, "amount": 1000.00 },
+      { "no": 3, "description": "บริการติดตั้งและตั้งค่า CI/CD Security Pipeline", "qty": 1, "unitPrice": 2500.00, "amount": 2500.00 }
+    ],
+    "summary": {
+      "discount": 500.00,
+      "discountNote": "ส่วนลดพิเศษสำหรับผู้ลงทะเบียนล่วงหน้า (Early Bird)",
+      "vatRate": 7,
+      "vatAmount": 840.00,
+      "grandTotal": 12840.00
+    },
+    "payment": {
+      "isCash": false,
+      "isTransfer": true,
+      "isCreditCard": false,
+      "qrPayload": "https://example.com/verify/INV-2026-0001"
+    }
+  }
+}
+
+### 4. Produce PDF — ใบกำกับภาษี (สถานะ UNPAID + ไม่มีส่วนลด -> ทดสอบ Conditional Style & Visibility)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "tax-invoice",
+  "data": {
+    "company": {
+      "name": "บริษัท ดีโต้ เลิร์นนิ่ง จำกัด (สำนักงานใหญ่)",
+      "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110",
+      "taxId": "0105566000001",
+      "phone": "02-123-4567"
+    },
+    "invoice": {
+      "prefix": "INV",
+      "number": "2026-0002",
+      "date": "19 ธันวาคม 2569",
+      "dueDate": "31 ธันวาคม 2569",
+      "status": "UNPAID",
+      "barcodeRef": "INV20260002"
+    },
+    "customer": {
+      "name": "คุณสมหญิง รักเรียน",
+      "company": "บริษัท เดโม ดิจิทัล จำกัด",
+      "address": "88 ถนนพหลโยธิน เขตจตุจักร กรุงเทพมหานคร 10900",
+      "taxId": "0105566008888"
+    },
+    "items": [
+      { "no": 1, "description": "คอร์สอบรม iText DITO Template Design & Docker Workshop", "qty": 1, "unitPrice": 4500.00, "amount": 4500.00 }
+    ],
+    "summary": {
+      "discount": 0.00,
+      "discountNote": "",
+      "vatRate": 7,
+      "vatAmount": 315.00,
+      "grandTotal": 4815.00
+    },
+    "payment": {
+      "isCash": true,
+      "isTransfer": false,
+      "isCreditCard": false,
+      "qrPayload": "https://example.com/verify/INV-2026-0002"
+    }
+  }
+}
+
+### 4b. Produce PDF — Statement 2 หน้า (หน้า 1 ล้นไปหน้า 2 + ท้ายหน้า 2 เป็นใบจ่ายเงิน Pay-in Slip)
+### หมายเหตุ: สามารถใช้ data ที่อ้าง path หรือดูชุดข้อมูลเต็ม 25 รายการใน lesson/sample-invoice-src/data/billing-statement.json
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "billing-statement",
+  "data": {
+    "issuer": {
+      "name": "บริษัท ดีโต้ ไฟแนนซ์ จำกัด (มหาชน)",
+      "address": "123 อาคารดีโต้ ทาวเวอร์ ถนนสีลม กรุงเทพมหานคร 10500",
+      "taxId": "0107566000123",
+      "billerId": "010756600012301",
+      "phone": "02-123-9999"
+    },
+    "statement": {
+      "statementNo": "STMT-202612-004891",
+      "cycle": "20 พ.ย. 2569 - 19 ธ.ค. 2569",
+      "statementDate": "19 ธันวาคม 2569",
+      "dueDate": "5 มกราคม 2570"
+    },
+    "customer": {
+      "name": "คุณสมชาย ใจดี",
+      "address": "99/9 ถนนรัชดาภิเษก เขตดินแดง กรุงเทพมหานคร 10400"
+    },
+    "account": {
+      "accountNo": "4580-12XX-XXXX-8891",
+      "accountType": "DITO Platinum Credit Card",
+      "creditLimit": 150000.00
+    },
+    "summary": {
+      "previousBalance": 12500.00,
+      "paymentsReceived": -12500.00,
+      "totalDue": 28640.00,
+      "minimumDue": 2864.00
+    },
+    "paySlip": {
+      "optionFull": true,
+      "optionMin": false,
+      "optionOther": false,
+      "barcodeValue": "010756600012301458088912864000",
+      "promptPayQr": "00020101021130610016A0000006770101120115010756600012301021245801288910310STMT2026125303764540828640.005802TH6304ABCD"
+    },
+    "transactions": [
+      { "no": 1, "txDate": "20/11/2569", "refCode": "TX26112001", "description": "TOP SUPERMARKET — สาขารัชดาภิเษก", "category": "ซูเปอร์มาร์เก็ต", "amount": 1850.00 },
+      { "no": 2, "txDate": "21/11/2569", "refCode": "TX26112102", "description": "PTT STATION — น้ำมันเชื้อเพลิง", "category": "เดินทาง", "amount": 1200.00 },
+      { "no": 3, "txDate": "22/11/2569", "refCode": "TX26112203", "description": "DITO COFFEE & BAKERY", "category": "อาหาร/เครื่องดื่ม", "amount": 320.00 },
+      { "no": 4, "txDate": "23/11/2569", "refCode": "TX26112304", "description": "CLOUD INFRASTRUCTURE SUBSCRIPTION", "category": "ซอฟต์แวร์", "amount": 2450.00 },
+      { "no": 5, "txDate": "24/11/2569", "refCode": "TX26112405", "description": "BTS SKYTRAIN", "category": "เดินทาง", "amount": 500.00 },
+      { "no": 6, "txDate": "25/11/2569", "refCode": "TX26112506", "description": "CENTRAL DEPARTMENT STORE", "category": "ช้อปปิ้ง", "amount": 3490.00 },
+      { "no": 7, "txDate": "26/11/2569", "refCode": "TX26112607", "description": "SHABU PREMIUM BUFFET", "category": "อาหาร/เครื่องดื่ม", "amount": 1190.00 },
+      { "no": 8, "txDate": "27/11/2569", "refCode": "TX26112708", "description": "CASHBACK PROMOTION CREDIT", "category": "เครดิตเงินคืน", "amount": -250.00 },
+      { "no": 9, "txDate": "28/11/2569", "refCode": "TX26112809", "description": "SE-ED BOOK CENTER", "category": "การศึกษา", "amount": 680.00 },
+      { "no": 10, "txDate": "29/11/2569", "refCode": "TX26112910", "description": "DITO CINEPLEX — IMAX", "category": "บันเทิง", "amount": 760.00 },
+      { "no": 11, "txDate": "30/11/2569", "refCode": "TX26113011", "description": "TRUE FIBRE INTERNET", "category": "สาธารณูปโภค", "amount": 640.00 },
+      { "no": 12, "txDate": "01/12/2569", "refCode": "TX26120112", "description": "AIS POSTPAID", "category": "สาธารณูปโภค", "amount": 899.00 },
+      { "no": 13, "txDate": "02/12/2569", "refCode": "TX26120213", "description": "MEA ELECTRICITY", "category": "สาธารณูปโภค", "amount": 2180.00 },
+      { "no": 14, "txDate": "03/12/2569", "refCode": "TX26120314", "description": "HOMEPRO", "category": "ของใช้ในบ้าน", "amount": 1750.00 },
+      { "no": 15, "txDate": "05/12/2569", "refCode": "TX26120515", "description": "GRAB FOOD", "category": "อาหาร/เครื่องดื่ม", "amount": 420.00 },
+      { "no": 16, "txDate": "06/12/2569", "refCode": "TX26120616", "description": "BANGCHAK STATION", "category": "เดินทาง", "amount": 1150.00 },
+      { "no": 17, "txDate": "07/12/2569", "refCode": "TX26120717", "description": "VILLA MARKET", "category": "ซูเปอร์มาร์เก็ต", "amount": 1640.00 },
+      { "no": 18, "txDate": "08/12/2569", "refCode": "TX26120818", "description": "ONLINE TRAINING COURSE", "category": "การศึกษา", "amount": 1990.00 },
+      { "no": 19, "txDate": "10/12/2569", "refCode": "TX26121019", "description": "BOOTS PHARMACY", "category": "สุขภาพ", "amount": 540.00 },
+      { "no": 20, "txDate": "11/12/2569", "refCode": "TX26121120", "description": "UNIQLO THAILAND", "category": "ช้อปปิ้ง", "amount": 1590.00 },
+      { "no": 21, "txDate": "13/12/2569", "refCode": "TX26121321", "description": "JAPANESE RAMEN HOUSE", "category": "อาหาร/เครื่องดื่ม", "amount": 580.00 },
+      { "no": 22, "txDate": "14/12/2569", "refCode": "TX26121422", "description": "CASHBACK DINING REWARD", "category": "เครดิตเงินคืน", "amount": -150.00 },
+      { "no": 23, "txDate": "15/12/2569", "refCode": "TX26121523", "description": "APPLE SERVICES iCloud+", "category": "ซอฟต์แวร์", "amount": 99.00 },
+      { "no": 24, "txDate": "16/12/2569", "refCode": "TX26121624", "description": "BIG C SUPERCENTER", "category": "ซูเปอร์มาร์เก็ต", "amount": 1242.00 },
+      { "no": 25, "txDate": "17/12/2569", "refCode": "TX26121725", "description": "FITNESS FIRST", "category": "สุขภาพ", "amount": 1880.00 }
+    ]
+  }
+}
+
+### 4c. Produce PDF — ป้ายชำระเงิน Thai QR Payment / PromptPay (EMVCo Tag 29 + Tag 30 พร้อม CRC-16 แท้)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "promptpay-qr",
+  "data": {
+    "merchant": {
+      "name": "ร้านดีโต้ เลิร์นนิ่ง ช็อป (ตัวอย่าง PromptPay)",
+      "promptPayDisplay": "081-234-5678 (เบอร์ทดสอบ)"
+    },
+    "order": {
+      "refNo": "PP-20261219-0099",
+      "description": "ค่าลงทะเบียน Workshop iText DITO & Docker",
+      "payerName": "คุณสมชาย ใจดี",
+      "issuedAt": "19 ธันวาคม 2569 เวลา 20:20 น.",
+      "amount": 590.00
+    },
+    "promptPay": {
+      "transferPayload": "00020101021229370016A0000006770101110113006681234567853037645406590.005802TH6304F829"
+    },
+    "billPayment": {
+      "billerId": "010756600012301",
+      "ref1": "4580128891",
+      "ref2": "STMT202612",
+      "amount": 34000.00,
+      "payload": "00020101021230670016A0000006770101120115010756600012301021045801288910310STMT2026125303764540834000.005802TH630489C2"
+    }
+  }
+}
+
+### 5. Produce PDF — ตั๋วหนัง (Custom Size 210mm x 85mm + รอยปรุฉีก + IMAX Badge + VIP Perk + QR/Barcode)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "movie-ticket",
+  "data": {
+    "cinema": {
+      "brand": "DITO CINEPLEX",
+      "branch": "สาขาสุขุมวิท พลาซ่า"
+    },
+    "movie": {
+      "title": "DUNE: MESSIAH — THE FINAL CHAPTER",
+      "rating": "13+",
+      "format": "IMAX",
+      "audioSubtitle": "EN / TH SUB"
+    },
+    "show": {
+      "date": "19 ธ.ค. 2569",
+      "time": "19:30",
+      "theatre": "IMAX 1"
+    },
+    "ticket": {
+      "seat": "H12",
+      "price": 380.00,
+      "isVip": true,
+      "vipPerk": "เข้าใช้ VIP Lounge + รับเครื่องดื่มฟรี 1 แก้วก่อนเข้าโรง",
+      "bookingPrefix": "MOV",
+      "bookingNo": "20261219-0842",
+      "barcodeValue": "MOV202612190842",
+      "qrPayload": "DITO-TICKET|MOV202612190842|IMAX1|H12|1930"
+    },
+    "customer": {
+      "name": "คุณสมชาย ใจดี"
+    }
+  }
+}
+
+### 6. Produce PDF — ใบเสร็จรับเงินแบบสลิป POS (80mm Thermal Slip + แต้มสมาชิก + QR e-Tax)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "receipt",
+  "data": {
+    "store": {
+      "name": "DITO COFFEE & BAKERY",
+      "branch": "สาขาสยามสแควร์ โทร. 02-999-8888",
+      "taxId": "0105566007777"
+    },
+    "receipt": {
+      "no": "RC-20261219-0158",
+      "posId": "POS-02",
+      "dateTime": "19/12/2569 14:25",
+      "cashier": "นิดา",
+      "eReceiptQr": "https://example.com/etax/RC-20261219-0158"
+    },
+    "items": [
+      { "qty": 2, "name": "อเมริกาโน่เย็น (ไม่หวาน)", "lineTotal": 140.00 },
+      { "qty": 1, "name": "ครัวซองต์เนยสดฝรั่งเศส", "lineTotal": 85.00 },
+      { "qty": 1, "name": "มัทฉะลาเต้เย็น", "lineTotal": 95.00 }
+    ],
+    "payment": {
+      "discount": 20.00,
+      "netTotal": 300.00,
+      "method": "เงินสด",
+      "paid": 500.00,
+      "change": 200.00
+    },
+    "member": {
+      "id": "MB-88412",
+      "name": "คุณสมชาย ใจดี",
+      "earnedPoints": 30,
+      "totalPoints": 450
+    }
+  }
+}
+
+### 7. Produce PDF — รายงานสรุปยอดขายประจำเดือน (A4 แนวนอน + KPI Cards + สี 3 ระดับ + ตารางหลายสาขา)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "monthly-report",
+  "data": {
+    "report": {
+      "title": "รายงานสรุปผลการดำเนินงานยอดขายรายสาขาประจำเดือน",
+      "department": "ฝ่ายบริหารการขายและการตลาด",
+      "period": "ธันวาคม 2569",
+      "docCode": "RPT-SALES-2026-12",
+      "generatedAt": "19 ธันวาคม 2569 เวลา 18:00 น.",
+      "preparedBy": "ระบบรายงานอัตโนมัติ iText DITO"
+    },
+    "summary": {
+      "overallPct": 103.5,
+      "verdict": "สูงกว่าเป้าหมาย",
+      "executiveNote": "ยอดขายรวมทุกภูมิภาคสูงกว่าเป้าหมาย 3.5% แนะนำเสริมแคมเปญกระตุ้นยอดขายในสาขาที่ต่ำกว่า 80%"
+    },
+    "branches": [
+      { "no": 1, "region": "กรุงเทพฯ", "branchName": "สาขาสยามสแควร์", "orders": 1420, "target": 850000, "actual": 960000, "achievementPct": 112.9, "note": "ยอดขายสูงสุด" },
+      { "no": 2, "region": "กรุงเทพฯ", "branchName": "สาขารัชดาภิเษก", "orders": 940, "target": 650000, "actual": 610000, "achievementPct": 93.8, "note": "ใกล้เป้าหมาย" },
+      { "no": 3, "region": "ภาคใต้", "branchName": "สาขาหาดใหญ่", "orders": 410, "target": 450000, "actual": 324000, "achievementPct": 72.0, "note": "ต่ำกว่าเกณฑ์ ต้องติดตาม" }
+    ]
+  }
+}
+
+### 8. Produce PDF — ใบปะหน้าพัสดุ E-Commerce (4x6 นิ้ว / 100mm x 150mm + Conditional COD Banner)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "shipping-label",
+  "data": {
+    "carrier": {
+      "name": "DITO EXPRESS",
+      "serviceType": "Next Day Delivery",
+      "sortingCode": "BKK-E2"
+    },
+    "shipment": {
+      "trackingNo": "DITO69121900482TH",
+      "orderId": "ORD-2026-8891",
+      "weightKg": 1.25,
+      "codAmount": 1290.00,
+      "qrPayload": "DITO-EXP|DITO69121900482TH|BKK-E2|COD1290"
+    },
+    "sender": {
+      "name": "ร้านดีโต้ กาดเจ็ต ออฟฟิเชียล",
+      "phone": "02-123-4567",
+      "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท เขตคลองเตย กรุงเทพมหานคร 10110"
+    },
+    "recipient": {
+      "name": "คุณสมหญิง รักเรียน",
+      "phone": "089-123-4567",
+      "address": "88/12 หมู่บ้านตัวอย่าง ถนนพหลโยธิน แขวงจตุจักร เขตจตุจักร กรุงเทพมหานคร",
+      "postalCode": "10900"
+    },
+    "items": [
+      { "sku": "KB-MECH-01", "name": "คีย์บอร์ดไร้สาย 75% (Thai/EN)", "qty": 1 },
+      { "sku": "CABLE-USBC", "name": "สายชาร์จ USB-C ถัก 2 เมตร", "qty": 2 }
+    ]
+  }
+}
+
+### 9. Produce PDF — ประกาศนียบัตร (A4 แนวนอน)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "certificate",
+  "data": {
+    "certificateId": "CERT-DITO-2026-001",
+    "recipientName": "คุณสมชาย ใจดี",
+    "courseName": "การออกแบบเอกสาร PDF ด้วย iText DITO และ Docker",
+    "completionDate": "19 ธันวาคม 2569",
+    "instructorName": "อาจารย์ผู้สอน",
+    "organization": "DITO Learning Academy",
+    "verifyUrl": "https://example.com/certificates/CERT-DITO-2026-001"
+  }
+}
+
+### 10. Produce PDF — ตัวอย่างใส่ Parameters ครบทุกตัว (Stream Mode: Accept application/pdf)
+### รวม pdfVersion ("1.7"|"2.0"), bookmarks.enabled และ encryption ครบทั้ง 6 fields
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "billing-statement",
+  "properties": {
+    "pdfVersion": "2.0",
+    "bookmarks": {
+      "enabled": true
+    },
+    "encryption": {
+      "ownerPassword": "demo-owner-secret",
+      "userPassword": "demo-user-1234",
+      "printingAllowed": true,
+      "contentCopyingAllowed": false,
+      "editingAllowed": false,
+      "screenReaderAccessAllowed": true
+    }
+  },
+  "data": {
+    "issuer": {
+      "name": "บริษัท ดีโต้ ไฟแนนซ์ จำกัด (มหาชน)",
+      "address": "123 อาคารดีโต้ ทาวเวอร์ ถนนสีลม กรุงเทพมหานคร 10500",
+      "taxId": "0107566000123",
+      "billerId": "010756600012301",
+      "phone": "02-123-9999"
+    },
+    "statement": {
+      "statementNo": "STMT-202612-FULL",
+      "cycle": "20 พ.ย. 2569 - 19 ธ.ค. 2569",
+      "statementDate": "19 ธันวาคม 2569",
+      "dueDate": "5 มกราคม 2570"
+    },
+    "customer": {
+      "name": "คุณสมชาย ใจดี",
+      "address": "99/9 ถนนรัชดาภิเษก กรุงเทพมหานคร 10400"
+    },
+    "account": {
+      "accountNo": "4580-12XX-XXXX-8891",
+      "accountType": "DITO Platinum Credit Card",
+      "creditLimit": 150000.00
+    },
+    "summary": {
+      "previousBalance": 0.00,
+      "paymentsReceived": 0.00,
+      "totalDue": 1500.00,
+      "minimumDue": 150.00
+    },
+    "paySlip": {
+      "optionFull": true,
+      "optionMin": false,
+      "optionOther": false,
+      "barcodeValue": "0107566000123014580889100150000",
+      "promptPayQr": "00020101021230670016A0000006770101120115010756600012301021045801288910310STMT2026125303764540834000.005802TH630489C2"
+    },
+    "transactions": [
+      { "no": 1, "txDate": "19/12/2569", "refCode": "TX26121999", "description": "ทดสอบ Full Parameters (PDF 2.0 + Bookmarks + Encryption)", "category": "ทดสอบ", "amount": 1500.00 }
+    ]
+  }
+}
+
+### 10b. Produce PDF ลง Work Directory (File Mode: Accept application/json + parameter "path")
+### SDK จะบันทึกไฟล์ลง itext-dito-sdk-mac-arm-2.4.2/work/generated/demo-invoice.pdf และคืน JSON report กลับมา
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/json
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateProjectPath": "lesson-demo.dito",
+  "templateName": "promptpay-qr",
+  "path": "generated/promptpay-full-params.pdf",
+  "properties": {
+    "pdfVersion": "1.7",
+    "bookmarks": {
+      "enabled": false
+    },
+    "encryption": {
+      "ownerPassword": "demo-owner-secret",
+      "userPassword": "",
+      "printingAllowed": true,
+      "contentCopyingAllowed": true,
+      "editingAllowed": false,
+      "screenReaderAccessAllowed": true
+    }
+  },
+  "data": {
+    "merchant": {
+      "name": "ร้านดีโต้ เลิร์นนิ่ง ช็อป (File Mode + All Params)",
+      "promptPayDisplay": "081-234-5678 (เบอร์ทดสอบ)"
+    },
+    "order": {
+      "refNo": "PP-FILE-001",
+      "description": "ทดสอบบันทึก PDF ลง work directory พร้อม properties",
+      "payerName": "คุณสมชาย ใจดี",
+      "issuedAt": "19 ธันวาคม 2569",
+      "amount": 590.00
+    },
+    "promptPay": {
+      "transferPayload": "00020101021229370016A0000006770101110113006681234567853037645406590.005802TH6304F829"
+    },
+    "billPayment": {
+      "billerId": "010756600012301",
+      "ref1": "4580128891",
+      "ref2": "STMT202612",
+      "amount": 34000.00,
+      "payload": "00020101021230670016A0000006770101120115010756600012301021045801288910310STMT2026125303764540834000.005802TH630489C2"
+    }
+  }
+}
+
+### 11. ดูรายงานการสร้าง PDF ล่าสุด (Production Reports)
+GET {{sdkBase}}/pdf-producer/reports
+X-DITO-API-Version: {{apiVersion}}
+
+### 12. Template Deployment Workflow — ลงทะเบียนผู้ deploy เพื่อรับ Bearer Token
+# @name registerUser
+POST {{sdkBase}}/admin/register
+Content-Type: application/json
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "subject": "workshop-deployer"
+}
+
+### 13. ดูรายการ Template ที่ deploy ไว้แล้ว
+GET {{sdkBase}}/deployments
+X-DITO-API-Version: {{apiVersion}}
+
+### 14. Produce PDF ผ่าน templateAlias (หลัง deploy แล้ว)
+POST {{sdkBase}}/pdf-producer
+Content-Type: application/json
+Accept: application/pdf
+X-DITO-API-Version: {{apiVersion}}
+
+{
+  "templateAlias": "tax-invoice-v1",
+  "data": {
+    "company": {
+      "name": "บริษัท ดีโต้ เลิร์นนิ่ง จำกัด",
+      "address": "กรุงเทพมหานคร",
+      "taxId": "0105566000001",
+      "phone": "02-123-4567"
+    },
+    "invoice": {
+      "prefix": "INV",
+      "number": "2026-ALIAS",
+      "date": "19 ธันวาคม 2569",
+      "dueDate": "31 ธันวาคม 2569",
+      "status": "PAID",
+      "barcodeRef": "INV2026ALIAS"
+    },
+    "customer": {
+      "name": "คุณทดสอบ Alias",
+      "company": "Workshop Lab",
+      "address": "กรุงเทพมหานคร",
+      "taxId": "0000000000000"
+    },
+    "items": [
+      { "no": 1, "description": "ทดสอบการเรียกผ่าน templateAlias", "qty": 1, "unitPrice": 1000.00, "amount": 1000.00 }
+    ],
+    "summary": {
+      "discount": 0.00,
+      "discountNote": "",
+      "vatRate": 7,
+      "vatAmount": 70.00,
+      "grandTotal": 1070.00
+    },
+    "payment": {
+      "isCash": false,
+      "isTransfer": true,
+      "isCreditCard": false,
+      "qrPayload": "https://example.com/verify/INV-2026-ALIAS"
+    }
+  }
+}

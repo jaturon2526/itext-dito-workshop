@@ -1,0 +1,96 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="ticket-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 11px;
+      color: #0f172a;
+    }
+    .ticket-card {
+      width: 100%;
+      border: 2px solid #1e293b;
+      border-collapse: collapse;
+    }
+    .ticket-main {
+      padding: 10px 14px;
+      vertical-align: top;
+      background-color: #ffffff;
+    }
+    .ticket-stub {
+      padding: 10px 10px;
+      vertical-align: top;
+      border-left: 2px dashed #64748b;
+      background-color: #f8fafc;
+      text-align: center;
+    }
+    .cinema-brand {
+      font-size: 13px;
+      font-weight: bold;
+      color: #b91c1c;
+    }
+    .movie-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+    .meta-table {
+      width: 100%;
+      margin-top: 6px;
+      border-collapse: collapse;
+    }
+    .meta-table td {
+      padding: 3px 6px 3px 0;
+      vertical-align: top;
+    }
+    .meta-label {
+      font-size: 9px;
+      color: #64748b;
+    }
+    .meta-value {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .seat-highlight {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+    .vip-note {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 3px 6px;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: bold;
+      color: #92400e;
+    }
+    .small-muted {
+      font-size: 9px;
+      color: #64748b;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 17pt; margin-right: 17pt; margin-bottom: 17pt; margin-left: 17pt; size: 595pt 241pt; }</style><meta data-dito-reusable-conditional-style-storage="" data-dito-calculated-style="[{&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(29,78,216,1)'&quot;}],&quot;applyOn&quot;:0},{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(180,83,9,1)'&quot;}],&quot;applyOn&quot;:1}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;($this == \&quot;IMAX\&quot;) ? 1 : 0&quot;,&quot;onError&quot;:false},&quot;meta&quot;:{&quot;styleName&quot;:&quot;format-badge-color&quot;,&quot;conditionTreeMeta&quot;:[null,[{&quot;id&quot;:0,&quot;type&quot;:&quot;text&quot;}]]},&quot;id&quot;:&quot;c1111111-1111-4111-8111-111111111111&quot;,&quot;type&quot;:&quot;reusableConditionalStyle&quot;}]"></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:11px"><table data-dito-element="table" class="ticket-card"><colgroup><col style="width:72%"><col style="width:28%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="ticket-main"><table data-dito-element="table" style="width:100%"><colgroup><col style="width:65%"><col style="width:35%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="cinema-brand"><div><span data-dito-bind="cinema.brand"></span> — <span data-dito-bind="cinema.branch"></span></div></div></td><td data-dito-element="table-cell" style="text-align:right"><div data-dito-element="rich-text" style="font-weight:bold;font-size:12px"><div><span data-dito-bind="movie.format" data-dito-calculated-style="[{&quot;id&quot;:&quot;c1111111-1111-4111-8111-111111111111&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span> | <span data-dito-bind="movie.audioSubtitle"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" class="movie-title"><div><span data-dito-bind="movie.title"></span> (<span data-dito-bind="movie.rating"></span>)</div></div><table data-dito-element="table" class="meta-table"><colgroup><col style="width:26%"><col style="width:22%"><col style="width:22%"><col style="width:30%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="meta-label"><div>วันที่ฉาย (DATE)</div></div><div data-dito-element="rich-text" class="meta-value"><div><span data-dito-bind="show.date"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="meta-label"><div>รอบฉาย (TIME)</div></div><div data-dito-element="rich-text" class="meta-value"><div><span data-dito-bind="show.time"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="meta-label"><div>โรงภาพยนตร์</div></div><div data-dito-element="rich-text" class="meta-value"><div><span data-dito-bind="show.theatre"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="meta-label"><div>ที่นั่ง (SEAT)</div></div><div data-dito-element="rich-text" class="seat-highlight"><div><span data-dito-bind="ticket.seat"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" class="vip-note" data-dito-calculated-style="[{&quot;type&quot;:&quot;conditionalVisibility&quot;,&quot;meta&quot;:{&quot;conditionId&quot;:&quot;c2222222-2222-4222-8222-222222222222&quot;,&quot;conditionTreeMeta&quot;:[{&quot;id&quot;:0,&quot;type&quot;:&quot;boolean&quot;}]},&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;display&quot;,&quot;calculation&quot;:&quot;'none'&quot;}],&quot;applyOn&quot;:false}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;{{ticket.isVip}} == true&quot;,&quot;onError&quot;:false}}]"><div>สิทธิ์พิเศษ: <span data-dito-bind="ticket.vipPerk"></span></div></div><table data-dito-element="table" style="width:100%;margin-top:8px;border-top:1px solid #e2e8f0;padding-top:4px"><colgroup><col style="width:55%"><col style="width:45%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="vertical-align:middle"><div data-dito-element="rich-text"><div>ผู้จอง: <strong><span data-dito-bind="customer.name"></span></strong> | ราคา: <strong><span data-dito-bind="ticket.price"></span> บาท</strong></div><div class="small-muted">Booking Ref: <span data-dito-calc="concat({{ticket.bookingPrefix}}, &quot;-&quot;, {{ticket.bookingNo}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;concat&quot;}"></span> (รวม VAT แล้ว)</div></div></td><td data-dito-element="table-cell" style="text-align:right;vertical-align:middle"><div data-dito-element="barcode" data-dito-bind="ticket.barcodeValue"><object data-dito-element="barcode-view" data-dito-barcode-type="Code128" style="width:120pt;height:24pt"></object></div></td></tr></tbody></table></td><td data-dito-element="table-cell" class="ticket-stub"><div data-dito-element="rich-text" style="font-weight:bold;font-size:11px;color:#b91c1c"><div>ADMIT ONE</div></div><div data-dito-element="rich-text" style="font-size:10px;margin-top:2px"><div><span data-dito-bind="show.theatre"></span> | <strong><span data-dito-bind="ticket.seat"></span></strong></div><div><span data-dito-bind="show.date"></span> (<span data-dito-bind="show.time"></span>)</div></div><div data-dito-element="barcode" data-dito-bind="ticket.qrPayload" style="margin-top:6px"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:66pt;height:66pt"></object></div><div data-dito-element="rich-text" class="small-muted" style="margin-top:4px"><div>สแกน QR หน้าประตูโรง</div><div><span data-dito-bind="ticket.barcodeValue"></span></div></div></td></tr></tbody></table></body></html>

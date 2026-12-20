@@ -1,0 +1,30 @@
+{
+  "cinema": {
+    "brand": "DITO CINEPLEX",
+    "branch": "สาขาสุขุมวิท พลาซ่า"
+  },
+  "movie": {
+    "title": "DUNE: MESSIAH — THE FINAL CHAPTER",
+    "rating": "13+",
+    "format": "IMAX",
+    "audioSubtitle": "EN / TH SUB"
+  },
+  "show": {
+    "date": "19 ธ.ค. 2569",
+    "time": "19:30",
+    "theatre": "IMAX 1"
+  },
+  "ticket": {
+    "seat": "H12",
+    "price": 380.00,
+    "isVip": true,
+    "vipPerk": "เข้าใช้ VIP Lounge + รับเครื่องดื่มฟรี 1 แก้วก่อนเข้าโรง",
+    "bookingPrefix": "MOV",
+    "bookingNo": "20261219-0842",
+    "barcodeValue": "MOV202612190842",
+    "qrPayload": "DITO-TICKET|MOV202612190842|IMAX1|H12|1930"
+  },
+  "customer": {
+    "name": "คุณสมชาย ใจดี"
+  }
+}

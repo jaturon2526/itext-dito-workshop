@@ -1,0 +1,44 @@
+{
+  "company": {
+    "name": "บริษัท ดีโต้ เลิร์นนิ่ง จำกัด (สำนักงานใหญ่)",
+    "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110",
+    "taxId": "0105566000001",
+    "phone": "02-123-4567"
+  },
+  "invoice": {
+    "prefix": "INV",
+    "number": "2026-0002",
+    "date": "19 ธันวาคม 2569",
+    "dueDate": "31 ธันวาคม 2569",
+    "status": "UNPAID",
+    "barcodeRef": "INV20260002"
+  },
+  "customer": {
+    "name": "คุณสมหญิง รักเรียน",
+    "company": "บริษัท เดโม ดิจิทัล จำกัด",
+    "address": "88 ถนนพหลโยธิน เขตจตุจักร กรุงเทพมหานคร 10900",
+    "taxId": "0105566008888"
+  },
+  "items": [
+    {
+      "no": 1,
+      "description": "คอร์สอบรม iText DITO Template Design & Docker Workshop",
+      "qty": 1,
+      "unitPrice": 4500.00,
+      "amount": 4500.00
+    }
+  ],
+  "summary": {
+    "discount": 0.00,
+    "discountNote": "",
+    "vatRate": 7,
+    "vatAmount": 315.00,
+    "grandTotal": 4815.00
+  },
+  "payment": {
+    "isCash": true,
+    "isTransfer": false,
+    "isCreditCard": false,
+    "qrPayload": "https://example.com/verify/INV-2026-0002"
+  }
+}

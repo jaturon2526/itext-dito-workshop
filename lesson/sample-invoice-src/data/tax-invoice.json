@@ -1,0 +1,58 @@
+{
+  "company": {
+    "name": "บริษัท ดีโต้ เลิร์นนิ่ง จำกัด (สำนักงานใหญ่)",
+    "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110",
+    "taxId": "0105566000001",
+    "phone": "02-123-4567"
+  },
+  "invoice": {
+    "prefix": "INV",
+    "number": "2026-0001",
+    "date": "19 ธันวาคม 2569",
+    "dueDate": "31 ธันวาคม 2569",
+    "status": "PAID",
+    "barcodeRef": "INV20260001"
+  },
+  "customer": {
+    "name": "คุณสมชาย ใจดี",
+    "company": "บริษัท เอบีซี ซอฟต์แวร์ จำกัด",
+    "address": "99/9 ถนนรัชดาภิเษก เขตดินแดง กรุงเทพมหานคร 10400",
+    "taxId": "0105566009999"
+  },
+  "items": [
+    {
+      "no": 1,
+      "description": "คอร์สอบรม iText DITO Template Design & Docker Workshop",
+      "qty": 2,
+      "unitPrice": 4500.00,
+      "amount": 9000.00
+    },
+    {
+      "no": 2,
+      "description": "เอกสารประกอบการเรียนและตัวอย่าง Template (.dito Package)",
+      "qty": 2,
+      "unitPrice": 500.00,
+      "amount": 1000.00
+    },
+    {
+      "no": 3,
+      "description": "บริการติดตั้งและตั้งค่า CI/CD Security Pipeline",
+      "qty": 1,
+      "unitPrice": 2500.00,
+      "amount": 2500.00
+    }
+  ],
+  "summary": {
+    "discount": 500.00,
+    "discountNote": "ส่วนลดพิเศษสำหรับผู้ลงทะเบียนล่วงหน้า (Early Bird)",
+    "vatRate": 7,
+    "vatAmount": 840.00,
+    "grandTotal": 12840.00
+  },
+  "payment": {
+    "isCash": false,
+    "isTransfer": true,
+    "isCreditCard": false,
+    "qrPayload": "https://example.com/verify/INV-2026-0001"
+  }
+}

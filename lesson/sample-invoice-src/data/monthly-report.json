@@ -1,0 +1,31 @@
+{
+  "report": {
+    "title": "รายงานสรุปผลการดำเนินงานยอดขายรายสาขาประจำเดือน",
+    "department": "ฝ่ายบริหารการขายและการตลาด",
+    "period": "ธันวาคม 2569",
+    "docCode": "RPT-SALES-2026-12",
+    "generatedAt": "19 ธันวาคม 2569 เวลา 18:00 น.",
+    "preparedBy": "ระบบรายงานอัตโนมัติ iText DITO"
+  },
+  "summary": {
+    "overallPct": 103.5,
+    "verdict": "สูงกว่าเป้าหมาย",
+    "executiveNote": "ยอดขายรวมทุกภูมิภาคสูงกว่าเป้าหมาย 3.5% โดยภาคกลางและภาคเหนือเติบโตโดดเด่น แนะนำเสริมแคมเปญกระตุ้นยอดขายในสาขาที่ต่ำกว่า 80% ในไตรมาสถัดไป"
+  },
+  "branches": [
+    { "no": 1, "region": "กรุงเทพฯ", "branchName": "สาขาสยามสแควร์", "orders": 1420, "target": 850000, "actual": 960000, "achievementPct": 112.9, "note": "ยอดขายสูงสุด" },
+    { "no": 2, "region": "กรุงเทพฯ", "branchName": "สาขาสุขุมวิท", "orders": 1180, "target": 750000, "actual": 795000, "achievementPct": 106.0, "note": "ตามแผน" },
+    { "no": 3, "region": "กรุงเทพฯ", "branchName": "สาขารัชดาภิเษก", "orders": 940, "target": 650000, "actual": 610000, "achievementPct": 93.8, "note": "ใกล้เป้าหมาย" },
+    { "no": 4, "region": "ภาคกลาง", "branchName": "สาขานนทบุรี", "orders": 860, "target": 500000, "actual": 545000, "achievementPct": 109.0, "note": "เติบโตดี" },
+    { "no": 5, "region": "ภาคกลาง", "branchName": "สาขาพระนครศรีอยุธยา", "orders": 510, "target": 400000, "actual": 356000, "achievementPct": 89.0, "note": "เฝ้าระวัง" },
+    { "no": 6, "region": "ภาคเหนือ", "branchName": "สาขาเชียงใหม่", "orders": 1050, "target": 600000, "actual": 684000, "achievementPct": 114.0, "note": "ไฮซีซันท่องเที่ยว" },
+    { "no": 7, "region": "ภาคเหนือ", "branchName": "สาขาเชียงราย", "orders": 480, "target": 350000, "actual": 367500, "achievementPct": 105.0, "note": "ตามแผน" },
+    { "no": 8, "region": "ภาคตะวันออกเฉียงเหนือ", "branchName": "สาขาขอนแก่น", "orders": 790, "target": 500000, "actual": 520000, "achievementPct": 104.0, "note": "ตามแผน" },
+    { "no": 9, "region": "ภาคตะวันออกเฉียงเหนือ", "branchName": "สาขานครราชสีมา", "orders": 720, "target": 500000, "actual": 430000, "achievementPct": 86.0, "note": "ปรับโปรโมชัน" },
+    { "no": 10, "region": "ภาคตะวันออก", "branchName": "สาขาชลบุรี", "orders": 980, "target": 600000, "actual": 672000, "achievementPct": 112.0, "note": "เกินเป้าหมาย" },
+    { "no": 11, "region": "ภาคตะวันออก", "branchName": "สาขาระยอง", "orders": 630, "target": 450000, "actual": 459000, "achievementPct": 102.0, "note": "ตามแผน" },
+    { "no": 12, "region": "ภาคใต้", "branchName": "สาขาภูเก็ต", "orders": 1120, "target": 700000, "actual": 784000, "achievementPct": 112.0, "note": "นักท่องเที่ยวเพิ่ม" },
+    { "no": 13, "region": "ภาคใต้", "branchName": "สาขาหาดใหญ่", "orders": 410, "target": 450000, "actual": 324000, "achievementPct": 72.0, "note": "ต่ำกว่าเกณฑ์ ต้องติดตาม" },
+    { "no": 14, "region": "ภาคใต้", "branchName": "สาขาสุราษฎร์ธานี", "orders": 390, "target": 350000, "actual": 413500, "achievementPct": 118.1, "note": "โตสูงสุดเทียบเป้า" }
+  ]
+}

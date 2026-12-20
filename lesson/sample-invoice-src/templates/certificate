@@ -1,0 +1,51 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="certificate-theme">
+    .cert-frame {
+      border: 4px solid #1e3a8a;
+      padding: 24px 32px;
+      text-align: center;
+    }
+    .cert-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-top: 8px;
+    }
+    .cert-recipient {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-top: 16px;
+      margin-bottom: 12px;
+    }
+    .cert-course {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1d4ed8;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 28pt; margin-right: 28pt; margin-bottom: 28pt; margin-left: 28pt; size: A4 landscape; }</style></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:16px"><div data-dito-element="subform" class="cert-frame"><img src="resources/images/company-logo.png" data-dito-element="image" style="width:64px;height:64px"><div data-dito-element="rich-text" class="cert-title"><div>ประกาศนียบัตร (Certificate of Completion)</div></div><div data-dito-element="rich-text" style="margin-top:10px"><div>ขอมอบประกาศนียบัตรฉบับนี้เพื่อแสดงว่า</div></div><div data-dito-element="rich-text" class="cert-recipient"><div><span data-dito-bind="recipientName"></span></div></div><div data-dito-element="rich-text"><div>ได้ผ่านการอบรมและปฏิบัติจริงในหลักสูตร</div></div><div data-dito-element="rich-text" class="cert-course"><div><span data-dito-bind="courseName"></span></div></div><div data-dito-element="rich-text"><div>ให้ไว้ ณ วันที่ <span data-dito-bind="completionDate"></span> โดย <span data-dito-bind="organization"></span></div></div><table data-dito-element="table" style="width:100%;margin-top:28px"><colgroup><col style="width:35%"><col style="width:35%"><col style="width:30%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="text-align:left;vertical-align:bottom"><div data-dito-element="rich-text" style="font-size:12px;color:#64748b"><div>Certificate ID: <span data-dito-bind="certificateId"></span></div></div></td><td data-dito-element="table-cell" style="text-align:center;vertical-align:bottom"><div data-dito-element="rich-text"><div>................................................</div><div>(<span data-dito-bind="instructorName"></span>)</div><div style="font-size:12px;color:#64748b">วิทยากรผู้สอน</div></div></td><td data-dito-element="table-cell" style="text-align:right;vertical-align:bottom"><div data-dito-element="barcode" data-dito-bind="verifyUrl"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:64pt;height:64pt"></object></div></td></tr></tbody></table></div></body></html>

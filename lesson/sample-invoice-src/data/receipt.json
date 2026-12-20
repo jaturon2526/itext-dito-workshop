@@ -1,0 +1,32 @@
+{
+  "store": {
+    "name": "DITO COFFEE & BAKERY",
+    "branch": "สาขาสยามสแควร์ โทร. 02-999-8888",
+    "taxId": "0105566007777"
+  },
+  "receipt": {
+    "no": "RC-20261219-0158",
+    "posId": "POS-02",
+    "dateTime": "19/12/2569 14:25",
+    "cashier": "นิดา",
+    "eReceiptQr": "https://example.com/etax/RC-20261219-0158"
+  },
+  "items": [
+    { "qty": 2, "name": "อเมริกาโน่เย็น (ไม่หวาน)", "lineTotal": 140.00 },
+    { "qty": 1, "name": "ครัวซองต์เนยสดฝรั่งเศส", "lineTotal": 85.00 },
+    { "qty": 1, "name": "มัทฉะลาเต้เย็น", "lineTotal": 95.00 }
+  ],
+  "payment": {
+    "discount": 20.00,
+    "netTotal": 300.00,
+    "method": "เงินสด",
+    "paid": 500.00,
+    "change": 200.00
+  },
+  "member": {
+    "id": "MB-88412",
+    "name": "คุณสมชาย ใจดี",
+    "earnedPoints": 30,
+    "totalPoints": 450
+  }
+}

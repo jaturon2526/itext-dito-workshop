@@ -1,0 +1,113 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="promptpay-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 11px;
+      color: #0f172a;
+    }
+    .pp-card {
+      width: 100%;
+      border: 2px solid #113566;
+      border-collapse: collapse;
+    }
+    .pp-banner {
+      background-color: #113566;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 12px;
+    }
+    .pp-banner-title {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .pp-banner-sub {
+      font-size: 11px;
+      color: #bfdbfe;
+    }
+    .pp-subbar {
+      background-color: #0ea5e9;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 8px;
+    }
+    .pp-body {
+      padding: 12px 14px;
+      text-align: center;
+      background-color: #ffffff;
+    }
+    .merchant-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #113566;
+    }
+    .amount-box {
+      background-color: #f0f9ff;
+      border: 1px solid #7dd3fc;
+      padding: 6px 10px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .amount-num {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0369a1;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 10px;
+      text-align: left;
+    }
+    .info-table td {
+      border-top: 1px solid #e2e8f0;
+      padding: 4px 6px;
+    }
+    .bill-section {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .bill-section td {
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+    .muted {
+      font-size: 9px;
+      color: #64748b;
+    }
+    .right {
+      text-align: right;
+    }
+    .center {
+      text-align: center;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 28pt; margin-right: 28pt; margin-bottom: 28pt; margin-left: 28pt; size: A5; }</style></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:11px"><table data-dito-element="table" class="pp-card"><colgroup><col style="width:100%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="pp-banner"><div data-dito-element="rich-text" class="pp-banner-title"><div>THAI QR PAYMENT</div></div><div data-dito-element="rich-text" class="pp-banner-sub"><div>พร้อมเพย์ (PromptPay EMVCo Standard — Tag 29)</div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="pp-subbar"><div data-dito-element="rich-text"><div>สแกน QR เพื่อชำระเงินผ่าน Mobile Banking ทุกธนาคาร</div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="pp-body"><div data-dito-element="rich-text" class="merchant-name"><div><span data-dito-bind="merchant.name"></span></div></div><div data-dito-element="rich-text" class="muted"><div>รหัสพร้อมเพย์: <span data-dito-bind="merchant.promptPayDisplay"></span> | เลขที่อ้างอิง: <span data-dito-bind="order.refNo"></span></div></div><div data-dito-element="subform" class="amount-box"><div data-dito-element="rich-text" class="muted"><div>จำนวนเงินที่ต้องชำระ (THB)</div></div><div data-dito-element="rich-text" class="amount-num"><div><span data-dito-bind="order.amount"></span> บาท</div></div><div data-dito-element="rich-text" style="font-size:11px;font-weight:bold;color:#113566"><div>(<span data-dito-calc="moneyToText({{order.amount}}, 'th-th')" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span>)</div></div></div><div data-dito-element="barcode" data-dito-bind="promptPay.transferPayload"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:132pt;height:132pt"></object></div><table data-dito-element="table" class="info-table"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>รายการชำระ</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><strong><span data-dito-bind="order.description"></span></strong></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ชื่อผู้ชำระ</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="order.payerName"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>วัน-เวลาที่ออก QR</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="order.issuedAt"></span></div></div></td></tr></tbody></table></td></tr></tbody></table><table data-dito-element="table" class="bill-section"><colgroup><col style="width:72%"><col style="width:28%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" style="font-weight:bold;color:#113566"><div>ตัวอย่างที่ 2: PromptPay Bill Payment (Tag 30 — นิติบุคคล)</div></div><div data-dito-element="rich-text" class="muted" style="margin-top:2px"><div>Biller ID: <span data-dito-bind="billPayment.billerId"></span></div><div>Ref 1: <span data-dito-bind="billPayment.ref1"></span> | Ref 2: <span data-dito-bind="billPayment.ref2"></span></div><div>ยอดเงิน: <strong><span data-dito-bind="billPayment.amount"></span> บาท</strong> (EMVCo ASCII + CRC-16/CCITT-FALSE)</div></div></td><td data-dito-element="table-cell" class="center"><div data-dito-element="barcode" data-dito-bind="billPayment.payload"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:58pt;height:58pt"></object></div></td></tr></tbody></table></body></html>

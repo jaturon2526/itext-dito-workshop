@@ -1,0 +1,95 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="report-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 12px;
+      color: #1f2937;
+    }
+    .report-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .kpi-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px 0;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-card {
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    .kpi-label {
+      font-size: 10px;
+      color: #64748b;
+    }
+    .kpi-value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .data-table thead {
+      display: table-header-group;
+    }
+    .data-table tr {
+      page-break-inside: avoid;
+    }
+    .data-table th,
+    .data-table td {
+      border: 1px solid #94a3b8;
+      padding: 5px 7px;
+    }
+    .data-table thead th, .data-table thead td {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: center;
+    }
+    .summary-row td {
+      background-color: #eff6ff;
+      font-weight: bold;
+    }
+    .right {
+      text-align: right;
+    }
+    .center {
+      text-align: center;
+    }
+    .muted {
+      font-size: 10px;
+      color: #64748b;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 40pt; margin-right: 28pt; margin-bottom: 36pt; margin-left: 28pt; size: A4 landscape; }</style><meta data-dito-reusable-conditional-style-storage="" data-dito-calculated-style="[{&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(220,38,38,1)'&quot;}],&quot;applyOn&quot;:0},{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(217,119,6,1)'&quot;}],&quot;applyOn&quot;:1},{&quot;targets&quot;:[{&quot;target&quot;:&quot;color&quot;,&quot;calculation&quot;:&quot;'rgba(22,163,74,1)'&quot;}],&quot;applyOn&quot;:2}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;($this >= 100) ? 2 : (($this >= 80) ? 1 : 0)&quot;,&quot;onError&quot;:false},&quot;meta&quot;:{&quot;styleName&quot;:&quot;kpi-achievement-color&quot;,&quot;conditionTreeMeta&quot;:[null,[{&quot;id&quot;:0,&quot;type&quot;:&quot;number&quot;}]]},&quot;id&quot;:&quot;e4444444-4444-4444-8444-444444444444&quot;,&quot;type&quot;:&quot;reusableConditionalStyle&quot;}]"></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:12px"><header data-dito-element="page-header" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="right muted"><div><span data-dito-bind="report.title"></span> — ประจำเดือน <span data-dito-bind="report.period"></span> | รหัสเอกสาร: <span data-dito-bind="report.docCode"></span></div></div></header><table data-dito-element="table" style="width:100%"><colgroup><col style="width:10%"><col style="width:65%"><col style="width:25%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" style="vertical-align:middle"><img src="resources/images/company-logo.png" data-dito-element="image" style="width:52px;height:52px"></td><td data-dito-element="table-cell" style="vertical-align:middle"><div data-dito-element="rich-text" class="report-title"><div><span data-dito-bind="report.title"></span></div></div><div data-dito-element="rich-text" class="muted"><div>หน่วยงาน: <span data-dito-bind="report.department"></span> | งวดรายงาน: <strong><span data-dito-bind="report.period"></span></strong></div></div></td><td data-dito-element="table-cell" class="right" style="vertical-align:middle"><div data-dito-element="rich-text" style="font-size:11px"><div>เกณฑ์สีผลการดำเนินงาน:</div><div><span style="color:#16a34a;font-weight:bold">เขียว (&gt;=100%)</span> | <span style="color:#d97706;font-weight:bold">ส้ม (80-99%)</span> | <span style="color:#dc2626;font-weight:bold">แดง (&lt;80%)</span></div></div></td></tr></tbody></table><table data-dito-element="table" class="kpi-table"><colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell" class="kpi-card"><div data-dito-element="rich-text" class="kpi-label"><div>จำนวนสาขาที่รายงาน</div></div><div data-dito-element="rich-text" class="kpi-value"><div><span data-dito-calc="size({{branches[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> สาขา</div></div></td><td data-dito-element="table-cell" class="kpi-card"><div data-dito-element="rich-text" class="kpi-label"><div>เป้ายอดขายรวม (บาท)</div></div><div data-dito-element="rich-text" class="kpi-value"><div><span data-dito-calc="sum({{branches[*].target}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell" class="kpi-card"><div data-dito-element="rich-text" class="kpi-label"><div>ยอดขายจริงรวม (บาท)</div></div><div data-dito-element="rich-text" class="kpi-value" style="color:#1d4ed8"><div><span data-dito-calc="sum({{branches[*].actual}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell" class="kpi-card"><div data-dito-element="rich-text" class="kpi-label"><div>อัตราบรรลุเป้าหมายรวม</div></div><div data-dito-element="rich-text" class="kpi-value"><div><span data-dito-bind="summary.overallPct" data-dito-calculated-style="[{&quot;id&quot;:&quot;e4444444-4444-4444-8444-444444444444&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span>%</div></div></td></tr></tbody></table><table data-dito-element="table" class="data-table"><colgroup><col style="width:6%"><col style="width:12%"><col style="width:20%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:10%"><col style="width:12%"></colgroup><thead data-dito-element="table-head"><tr data-dito-element="table-row"><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>ลำดับ</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>ภูมิภาค</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>ชื่อสาขา</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>จำนวนออเดอร์</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>เป้าหมาย (บาท)</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>ยอดขายจริง (บาท)</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>% บรรลุเป้า</div></div></th><th data-dito-element="table-cell" scope="col" style="font-weight:inherit"><div data-dito-element="rich-text"><div>หมายเหตุ</div></div></th></tr></thead><tbody data-dito-element="table-body"><tr data-dito-element="table-row" data-dito-bind="branches[*]"><td data-dito-element="table-cell" class="center"><div data-dito-element="rich-text"><div><span data-dito-bind="no"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="region"></span></div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="branchName"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="orders"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="target"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="actual"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text" style="font-weight:bold"><div><span data-dito-bind="achievementPct" data-dito-calculated-style="[{&quot;id&quot;:&quot;e4444444-4444-4444-8444-444444444444&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span>%</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="note"></span></div></div></td></tr><tr data-dito-element="table-row" class="summary-row"><td data-dito-element="table-cell" colspan="3" class="right"><div data-dito-element="rich-text"><div>รวมทั้งหมด (<span data-dito-calc="size({{branches[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> สาขา)</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{branches[*].orders}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{branches[*].target}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{branches[*].actual}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="summary.overallPct" data-dito-calculated-style="[{&quot;id&quot;:&quot;e4444444-4444-4444-8444-444444444444&quot;,&quot;type&quot;:&quot;conditionalStyleReference&quot;}]"></span>%</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="summary.verdict"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" style="margin-top:10px;border:1px solid #cbd5e1;padding:8px 10px;background-color:#f8fafc"><div><strong>สรุปข้อเสนอแนะสำหรับผู้บริหาร:</strong><span data-dito-bind="summary.executiveNote"></span></div></div><footer data-dito-element="page-footer" data-dito-page-margin-vertical-align="middle"><div data-dito-element="rich-text" class="center muted"><div>เอกสารภายในสำหรับผู้บริหาร — ออกรายงานเมื่อ <span data-dito-bind="report.generatedAt"></span> โดย <span data-dito-bind="report.preparedBy"></span></div></div></footer></body></html>

@@ -1,0 +1,63 @@
+# Unified Compose สำหรับรันทั้ง iText DITO Editor และ SDK พร้อมกันในบทเรียน
+services:
+  dito-editor:
+    image: docker.io/jaturon2526/itext-dito-editor-mac-arm64:2.0.5
+    build:
+      context: ./itext-dito-editor-mac-arm-2.0.5
+      dockerfile: Dockerfile
+    container_name: dito-editor
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    ports:
+      - "127.0.0.1:9080:8080"
+      - "127.0.0.1:9081:8081"
+    restart: unless-stopped
+    volumes:
+      - ./itext-dito-editor-mac-arm-2.0.5/work:/opt/app/work:rw
+      - ./itext-dito-editor-mac-arm-2.0.5/log:/opt/app/log:rw
+    networks:
+      - itextnet
+    environment:
+      - TZ=Asia/Bangkok
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8081/healthcheck || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  dito-sdk:
+    image: docker.io/jaturon2526/itext-dito-sdk-mac-arm64:2.4.2
+    build:
+      context: ./itext-dito-sdk-mac-arm-2.4.2
+      dockerfile: Dockerfile
+    container_name: dito-sdk
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    ports:
+      - "127.0.0.1:8070:8080"
+      - "127.0.0.1:8071:8081"
+    restart: unless-stopped
+    volumes:
+      - ./itext-dito-sdk-mac-arm-2.4.2/config:/opt/dito/config:ro
+      - ./itext-dito-sdk-mac-arm-2.4.2/work:/var/opt/dito:rw
+      - ./itext-dito-sdk-mac-arm-2.4.2/log:/var/log/dito:rw
+    networks:
+      - itextnet
+    environment:
+      - TZ=Asia/Bangkok
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8081/healthcheck || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  itextnet:
+    name: itextnet
+    driver: bridge

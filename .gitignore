@@ -1,0 +1,19 @@
+# Separate service repositories (cloned alongside this workshop repo)
+itext-dito-editor-mac-arm-2.0.5/
+itext-dito-sdk-mac-arm-2.4.2/
+
+# Generated PDF test outputs
+lesson/out/
+
+# Secrets, licenses & commercial binaries (NEVER commit)
+*license*.json
+*.jar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc

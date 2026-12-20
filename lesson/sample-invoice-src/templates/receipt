@@ -1,0 +1,64 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="pos-receipt-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 10px;
+      color: #111827;
+    }
+    .center {
+      text-align: center;
+    }
+    .right {
+      text-align: right;
+    }
+    .divider {
+      border-top: 1px dashed #374151;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+    .shop-name {
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .pos-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .pos-table td {
+      padding: 2px 0;
+      vertical-align: top;
+    }
+    .grand-total {
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .member-box {
+      border: 1px solid #9ca3af;
+      padding: 4px 6px;
+      margin-top: 6px;
+      font-size: 9px;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 14pt; margin-right: 11pt; margin-bottom: 14pt; margin-left: 11pt; size: 227pt 524pt; }</style></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:10px"><div data-dito-element="subform" class="center"><img src="resources/images/company-logo.png" data-dito-element="image" style="width:36px;height:36px"><div data-dito-element="rich-text" class="shop-name"><div><span data-dito-bind="store.name"></span></div></div><div data-dito-element="rich-text" style="font-size:9px"><div><span data-dito-bind="store.branch"></span></div><div>TAX ID: <span data-dito-bind="store.taxId"></span> (VAT Included)</div><div><strong>ใบเสร็จรับเงิน / ใบกำกับภาษีอย่างย่อ</strong></div></div></div><div data-dito-element="subform" class="divider"></div><div data-dito-element="rich-text" style="font-size:9px"><div>เลขที่: <span data-dito-bind="receipt.no"></span> | เครื่อง POS: <span data-dito-bind="receipt.posId"></span></div><div>วันที่: <span data-dito-bind="receipt.dateTime"></span> | พนักงาน: <span data-dito-bind="receipt.cashier"></span></div></div><div data-dito-element="subform" class="divider"></div><table data-dito-element="table" class="pos-table"><colgroup><col style="width:14%"><col style="width:58%"><col style="width:28%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row" style="font-weight:bold"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>จำนวน</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>รายการ</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div>ราคา</div></div></td></tr><tr data-dito-element="table-row" data-dito-bind="items[*]"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="qty"></span>x</div></div></td><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div><span data-dito-bind="name"></span></div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="lineTotal"></span></div></div></td></tr></tbody></table><div data-dito-element="subform" class="divider"></div><table data-dito-element="table" class="pos-table"><colgroup><col style="width:62%"><col style="width:38%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>รวม (<span data-dito-calc="size({{items[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> รายการ)</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-calc="sum({{items[*].lineTotal}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;sum&quot;}"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ส่วนลดสมาชิก</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div>-<span data-dito-bind="payment.discount"></span></div></div></td></tr><tr data-dito-element="table-row" class="grand-total"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ยอดสุทธิ (บาท)</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="payment.netTotal"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>ชำระโดย (<span data-dito-bind="payment.method"></span>)</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="payment.paid"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text"><div>เงินทอน</div></div></td><td data-dito-element="table-cell" class="right"><div data-dito-element="rich-text"><div><span data-dito-bind="payment.change"></span></div></div></td></tr></tbody></table><div data-dito-element="rich-text" class="center" style="font-size:9px;margin-top:4px;font-weight:bold"><div>(<span data-dito-calc="moneyToText({{payment.netTotal}}, 'th-th')" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span>)</div></div><div data-dito-element="rich-text" class="member-box" data-dito-calculated-style="[{&quot;type&quot;:&quot;conditionalVisibility&quot;,&quot;meta&quot;:{&quot;conditionId&quot;:&quot;d3333333-3333-4333-8333-333333333333&quot;,&quot;conditionTreeMeta&quot;:[{&quot;id&quot;:0,&quot;type&quot;:&quot;number&quot;}]},&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;display&quot;,&quot;calculation&quot;:&quot;'none'&quot;}],&quot;applyOn&quot;:false}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;{{member.earnedPoints}} > 0&quot;,&quot;onError&quot;:false}}]"><div>สมาชิก: <strong><span data-dito-bind="member.name"></span></strong> (<span data-dito-bind="member.id"></span>)</div><div>คะแนนที่ได้รับครั้งนี้: +<span data-dito-bind="member.earnedPoints"></span> แต้ม | คงเหลือ: <span data-dito-bind="member.totalPoints"></span> แต้ม</div></div><div data-dito-element="subform" class="divider"></div><div data-dito-element="subform" class="center"><div data-dito-element="barcode" data-dito-bind="receipt.eReceiptQr"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:52pt;height:52pt"></object></div><div data-dito-element="rich-text" style="font-size:9px;margin-top:2px"><div>สแกนเพื่อขอใบกำกับภาษีเต็มรูป (e-Tax)</div><div><strong>ขอบคุณที่ใช้บริการ</strong></div></div></div></body></html>

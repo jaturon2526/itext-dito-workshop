@@ -1,0 +1,77 @@
+<!doctype html><html><head>
+	<meta charset="UTF-8"><meta data-dito-pdf-standard="pdf"><style data-dito-stylesheet-name="fonts">
+    @font-face {
+      font-family: "Sarabun";
+      src: url(resources/fonts/Sarabun-Regular.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-Italic.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      src: url(resources/fonts/Sarabun-Bold.ttf);
+    }
+    @font-face {
+      font-family: "Sarabun";
+      font-weight: bold;
+      font-style: italic;
+      src: url(resources/fonts/Sarabun-BoldItalic.ttf);
+    }
+  </style><style data-dito-stylesheet-name="shipping-label-theme">
+    body {
+      font-family: "Sarabun";
+      font-size: 10px;
+      color: #000000;
+    }
+    .label-box {
+      width: 100%;
+      border: 2px solid #000000;
+      border-collapse: collapse;
+    }
+    .label-box td {
+      border: 1px solid #000000;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+    .carrier-name {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .hub-code {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .cod-banner {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 5px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+    .section-tag {
+      font-size: 9px;
+      font-weight: bold;
+      color: #374151;
+    }
+    .recipient-name {
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .postal-code {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .center {
+      text-align: center;
+    }
+  </style><style data-dito-internal-style="page-properties">@page{ margin-top: 11pt; margin-right: 11pt; margin-bottom: 11pt; margin-left: 11pt; size: 283pt 425pt; }</style></head>
+
+<body data-dito-element="subform" style="font-family:'Sarabun';font-size:10px"><table data-dito-element="table" class="label-box"><colgroup><col style="width:65%"><col style="width:35%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="carrier-name"><div><span data-dito-bind="carrier.name"></span></div></div><div data-dito-element="rich-text" style="font-size:9px"><div>บริการ: <strong><span data-dito-bind="carrier.serviceType"></span></strong> | น้ำหนัก: <span data-dito-bind="shipment.weightKg"></span> กก.</div></div></td><td data-dito-element="table-cell" class="hub-code" style="vertical-align:middle"><div data-dito-element="rich-text"><div><span data-dito-bind="carrier.sortingCode"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" colspan="2" class="center"><div data-dito-element="barcode" data-dito-bind="shipment.trackingNo"><object data-dito-element="barcode-view" data-dito-barcode-type="Code128" style="width:210pt;height:40pt"></object></div><div data-dito-element="rich-text" style="font-size:12px;font-weight:bold;margin-top:2px"><div><span data-dito-bind="shipment.trackingNo"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" colspan="2"><div data-dito-element="rich-text" class="section-tag"><div>ผู้ส่ง (FROM):</div></div><div data-dito-element="rich-text" style="font-size:9px"><div><strong><span data-dito-bind="sender.name"></span></strong> (โทร. <span data-dito-bind="sender.phone"></span>)</div><div><span data-dito-bind="sender.address"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell"><div data-dito-element="rich-text" class="section-tag"><div>ผู้รับ (TO):</div></div><div data-dito-element="rich-text" class="recipient-name"><div><span data-dito-bind="recipient.name"></span></div></div><div data-dito-element="rich-text"><div>โทร: <strong><span data-dito-bind="recipient.phone"></span></strong></div><div><span data-dito-bind="recipient.address"></span></div><div class="postal-code"><span data-dito-bind="recipient.postalCode"></span></div></div></td><td data-dito-element="table-cell" class="center" style="vertical-align:middle"><div data-dito-element="barcode" data-dito-bind="shipment.qrPayload"><object data-dito-element="barcode-view" data-dito-barcode-type="QRCode" style="width:62pt;height:62pt"></object></div><div data-dito-element="rich-text" style="font-size:8px;margin-top:2px"><div>Order: <span data-dito-bind="shipment.orderId"></span></div></div></td></tr><tr data-dito-element="table-row"><td data-dito-element="table-cell" colspan="2"><div data-dito-element="rich-text" class="section-tag"><div>รายการสินค้าในกล่อง (<span data-dito-calc="size({{items[*]}})" data-dito-editor-meta-data="{&quot;calcType&quot;:&quot;custom&quot;}"></span> รายการ):</div></div><table data-dito-element="table" style="width:100%;border-collapse:collapse;margin-top:2px"><colgroup><col style="width:20%"><col style="width:65%"><col style="width:15%"></colgroup><tbody data-dito-element="table-body"><tr data-dito-element="table-row" data-dito-bind="items[*]"><td data-dito-element="table-cell" style="border:none;padding:1px 2px;font-size:9px"><div data-dito-element="rich-text"><div><span data-dito-bind="sku"></span></div></div></td><td data-dito-element="table-cell" style="border:none;padding:1px 2px;font-size:9px"><div data-dito-element="rich-text"><div><span data-dito-bind="name"></span></div></div></td><td data-dito-element="table-cell" style="border:none;padding:1px 2px;font-size:9px;text-align:right"><div data-dito-element="rich-text"><div>x<span data-dito-bind="qty"></span></div></div></td></tr></tbody></table></td></tr></tbody></table><div data-dito-element="rich-text" class="cod-banner" data-dito-calculated-style="[{&quot;type&quot;:&quot;conditionalVisibility&quot;,&quot;meta&quot;:{&quot;conditionId&quot;:&quot;f5555555-5555-4555-8555-555555555555&quot;,&quot;conditionTreeMeta&quot;:[{&quot;id&quot;:0,&quot;type&quot;:&quot;number&quot;}]},&quot;targetSet&quot;:[{&quot;targets&quot;:[{&quot;target&quot;:&quot;display&quot;,&quot;calculation&quot;:&quot;'none'&quot;}],&quot;applyOn&quot;:false}],&quot;condition&quot;:{&quot;calculation&quot;:&quot;{{shipment.codAmount}} > 0&quot;,&quot;onError&quot;:false}}]"><div>เก็บเงินปลายทาง (COD): <span data-dito-bind="shipment.codAmount"></span> บาท</div></div></body></html>

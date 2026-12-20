@@ -1,0 +1,29 @@
+{
+  "carrier": {
+    "name": "DITO EXPRESS",
+    "serviceType": "Next Day Delivery",
+    "sortingCode": "BKK-E2"
+  },
+  "shipment": {
+    "trackingNo": "DITO69121900482TH",
+    "orderId": "ORD-2026-8891",
+    "weightKg": 1.25,
+    "codAmount": 1290.00,
+    "qrPayload": "DITO-EXP|DITO69121900482TH|BKK-E2|COD1290"
+  },
+  "sender": {
+    "name": "ร้านดีโต้ กาดเจ็ต ออฟฟิเชียล",
+    "phone": "02-123-4567",
+    "address": "123 อาคารตัวอย่าง ถนนสุขุมวิท เขตคลองเตย กรุงเทพมหานคร 10110"
+  },
+  "recipient": {
+    "name": "คุณสมหญิง รักเรียน",
+    "phone": "089-123-4567",
+    "address": "88/12 หมู่บ้านตัวอย่าง ถนนพหลโยธิน แขวงจตุจักร เขตจตุจักร กรุงเทพมหานคร",
+    "postalCode": "10900"
+  },
+  "items": [
+    { "sku": "KB-MECH-01", "name": "คีย์บอร์ดไร้สาย 75% (Thai/EN)", "qty": 1 },
+    { "sku": "CABLE-USBC", "name": "สายชาร์จ USB-C ถัก 2 เมตร", "qty": 2 }
+  ]
+}
